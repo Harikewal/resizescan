@@ -13,6 +13,9 @@
   <section class="tool-header">
     <h1>{{ tool.header_title }}</h1>
     <p>{{ tool.header_desc }}</p>
+    {% if tool.category == 'Exam & ID' %}
+    <p style="margin-top:8px;font-size:0.88rem;color:var(--text-muted);">Presets verified <strong>Nov 2026</strong> • Always cross-check dimensions &amp; KB rules with the latest official notification (<a href="/disclaimer">Disclaimer</a>).</p>
+    {% endif %}
   </section>
 
   <section class="workspace">
