@@ -9,6 +9,7 @@
 
   const ImgEngine = window.FormReadyImageEngine;
   const PdfEngine = window.FormReadyPdfEngine;
+  const PerspectiveCrop = window.FormReadyPerspectiveCrop;
   if (!ImgEngine || !PdfEngine) return;
 
   const dropzone = document.getElementById('scan-dropzone');
@@ -27,15 +28,23 @@
   const targetKbInput = document.getElementById('scan-target-kb');
 
   const pageListEl = document.getElementById('scan-page-list');
+  const previewBox = document.getElementById('scan-preview-box');
   const previewImg = document.getElementById('scan-preview-img');
   const previewPlaceholder = document.getElementById('scan-preview-placeholder');
+  const cropBtn = document.getElementById('btn-scan-crop');
+  const cropBox = document.getElementById('crop-box');
+  const cropCanvas = document.getElementById('crop-canvas');
+  const cropApplyBtn = document.getElementById('btn-crop-apply');
+  const cropAutoBtn = document.getElementById('btn-crop-auto');
+  const cropResetBtn = document.getElementById('btn-crop-reset');
+  const cropCancelBtn = document.getElementById('btn-crop-cancel');
   const rotateBtn = document.getElementById('btn-scan-rotate');
   const buildPdfBtn = document.getElementById('btn-scan-pdf');
   const downloadPdfBtn = document.getElementById('btn-scan-download');
   const clearBtn = document.getElementById('btn-scan-clear');
   const statusEl = document.getElementById('scan-status');
 
-  // pages: { id, name, img, rotation, scannedCanvas }
+  // pages: { id, name, origImg, img, cropCorners, rotation, scannedCanvas }
   let pages = [];
   let selectedIndex = -1;
   let activeFilter = 'magic';
@@ -43,6 +52,8 @@
   let previewUrl = null;
   let camStream = null;
   let nextId = 1;
+  let cropCorners = null;
+  let activeHandleIdx = -1;
 
   function renderPageList() {
     if (!pageListEl) return;
@@ -64,6 +75,7 @@
       labelBtn.style.padding = '2px 4px';
       labelBtn.textContent = `Page ${idx + 1}: ${p.name}`;
       labelBtn.addEventListener('click', () => {
+        closeCropMode();
         selectedIndex = idx;
         renderPageList();
         updateSelectedPreview();
@@ -95,6 +107,7 @@
       delBtn.textContent = '✕';
       delBtn.title = 'Remove Page';
       delBtn.addEventListener('click', () => {
+        closeCropMode();
         pages.splice(idx, 1);
         if (pages.length === 0) selectedIndex = -1;
         else if (selectedIndex >= pages.length) selectedIndex = pages.length - 1;
@@ -115,6 +128,7 @@
     if (downloadPdfBtn) downloadPdfBtn.disabled = !hasPages;
     if (clearBtn) clearBtn.disabled = !hasPages;
     if (rotateBtn) rotateBtn.disabled = !hasPages;
+    if (cropBtn) cropBtn.disabled = !hasPages || !PerspectiveCrop;
   }
 
   function invalidatePdf() {
@@ -167,7 +181,9 @@
         pages.push({
           id: nextId++,
           name: file.name.slice(0, 22),
+          origImg: img,
           img,
+          cropCorners: null,
           rotation: 0,
           scannedCanvas: null,
         });
@@ -297,6 +313,7 @@
 
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
+      closeCropMode();
       pages = [];
       selectedIndex = -1;
       invalidatePdf();
@@ -357,6 +374,179 @@
         window.showToast(err.message || 'Could not download PDF.');
       } finally {
         downloadPdfBtn.disabled = pages.length === 0;
+      }
+    });
+  }
+
+  function closeCropMode() {
+    activeHandleIdx = -1;
+    if (cropBox) cropBox.style.display = 'none';
+    if (previewBox) previewBox.style.display = 'flex';
+  }
+
+  function drawCropOverlay() {
+    if (!cropCanvas || selectedIndex < 0 || !pages[selectedIndex] || !cropCorners) return;
+    const orig = pages[selectedIndex].origImg;
+    const ctx = cropCanvas.getContext('2d');
+    const w = cropCanvas.width;
+    const h = cropCanvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(orig, 0, 0, w, h);
+
+    const pts = cropCorners.map((p) => ({ x: p.x * w, y: p.y * h }));
+
+    // Darken outside polygon
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.48)';
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    ctx.moveTo(pts[0].x, pts[0].y);
+    ctx.lineTo(pts[3].x, pts[3].y);
+    ctx.lineTo(pts[2].x, pts[2].y);
+    ctx.lineTo(pts[1].x, pts[1].y);
+    ctx.closePath();
+    ctx.fill('evenodd');
+    ctx.restore();
+
+    // Polygon border
+    ctx.save();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = Math.max(2, w / 220);
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    pts.slice(1).forEach((p) => ctx.lineTo(p.x, p.y));
+    ctx.closePath();
+    ctx.stroke();
+
+    // Corner handles
+    const radius = Math.max(9, Math.round(w / 42));
+    pts.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = i === activeHandleIdx ? '#f59e0b' : '#2563eb';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function openCropMode() {
+    if (!PerspectiveCrop || !cropBox || !cropCanvas || selectedIndex < 0 || !pages[selectedIndex]) return;
+    const page = pages[selectedIndex];
+    const orig = page.origImg;
+    const maxW = 540;
+    const scale = Math.min(1, maxW / orig.width);
+    cropCanvas.width = Math.max(120, Math.round(orig.width * scale));
+    cropCanvas.height = Math.max(120, Math.round(orig.height * scale));
+
+    cropCorners = page.cropCorners
+      ? page.cropCorners.map((p) => ({ x: p.x, y: p.y }))
+      : PerspectiveCrop.detectDocumentCorners(orig);
+
+    if (previewBox) previewBox.style.display = 'none';
+    cropBox.style.display = 'block';
+    drawCropOverlay();
+  }
+
+  function getCanvasNormPoint(e) {
+    const rect = cropCanvas.getBoundingClientRect();
+    const x = Math.min(0.99, Math.max(0.01, (e.clientX - rect.left) / rect.width));
+    const y = Math.min(0.99, Math.max(0.01, (e.clientY - rect.top) / rect.height));
+    return { x, y };
+  }
+
+  if (cropCanvas) {
+    cropCanvas.addEventListener('pointerdown', (e) => {
+      if (!cropCorners) return;
+      const pt = getCanvasNormPoint(e);
+      let bestIdx = -1;
+      let bestDist = 0.09; // generous touch/mouse hit radius
+      cropCorners.forEach((c, idx) => {
+        const d = Math.hypot(c.x - pt.x, c.y - pt.y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      if (bestIdx !== -1) {
+        activeHandleIdx = bestIdx;
+        cropCanvas.setPointerCapture(e.pointerId);
+        drawCropOverlay();
+      }
+    });
+
+    cropCanvas.addEventListener('pointermove', (e) => {
+      if (activeHandleIdx === -1 || !cropCorners) return;
+      cropCorners[activeHandleIdx] = getCanvasNormPoint(e);
+      drawCropOverlay();
+    });
+
+    const endDrag = (e) => {
+      if (activeHandleIdx === -1) return;
+      activeHandleIdx = -1;
+      if (e.pointerId !== undefined && cropCanvas.hasPointerCapture(e.pointerId)) {
+        cropCanvas.releasePointerCapture(e.pointerId);
+      }
+      drawCropOverlay();
+    };
+    cropCanvas.addEventListener('pointerup', endDrag);
+    cropCanvas.addEventListener('pointercancel', endDrag);
+  }
+
+  if (cropBtn) cropBtn.addEventListener('click', openCropMode);
+  if (cropCancelBtn) cropCancelBtn.addEventListener('click', closeCropMode);
+
+  if (cropAutoBtn) {
+    cropAutoBtn.addEventListener('click', () => {
+      if (!PerspectiveCrop || selectedIndex < 0 || !pages[selectedIndex]) return;
+      cropCorners = PerspectiveCrop.detectDocumentCorners(pages[selectedIndex].origImg);
+      drawCropOverlay();
+      window.showToast('Document edges auto-detected!');
+    });
+  }
+
+  if (cropResetBtn) {
+    cropResetBtn.addEventListener('click', async () => {
+      if (selectedIndex < 0 || !pages[selectedIndex]) return;
+      const page = pages[selectedIndex];
+      cropCorners = [
+        { x: 0.0, y: 0.0 },
+        { x: 1.0, y: 0.0 },
+        { x: 1.0, y: 1.0 },
+        { x: 0.0, y: 1.0 },
+      ];
+      page.cropCorners = null;
+      page.img = page.origImg;
+      drawCropOverlay();
+      invalidatePdf();
+      await updateSelectedPreview();
+      window.showToast('Reset to full original image.');
+    });
+  }
+
+  if (cropApplyBtn) {
+    cropApplyBtn.addEventListener('click', async () => {
+      if (!PerspectiveCrop || selectedIndex < 0 || !pages[selectedIndex] || !cropCorners) return;
+      const page = pages[selectedIndex];
+      cropApplyBtn.disabled = true;
+      cropApplyBtn.textContent = 'Straightening...';
+      try {
+        const warped = PerspectiveCrop.warpPerspective(page.origImg, cropCorners, 1600);
+        page.cropCorners = cropCorners.map((p) => ({ x: p.x, y: p.y }));
+        page.img = warped;
+        page.rotation = 0;
+        closeCropMode();
+        invalidatePdf();
+        await updateSelectedPreview();
+        window.showToast('Page cropped & straightened!');
+      } catch (err) {
+        window.showToast('Could not crop page. Try adjusting corners.');
+      } finally {
+        cropApplyBtn.disabled = false;
+        cropApplyBtn.textContent = '✓ Apply Crop';
       }
     });
   }

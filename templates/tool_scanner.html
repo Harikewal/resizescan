@@ -77,13 +77,25 @@
 
       <div class="btn-row">
         <button type="button" id="btn-scan-pdf" class="btn btn-primary" disabled>Create Scanned PDF</button>
+        <button type="button" id="btn-scan-crop" class="btn btn-outline" disabled>✂️ Crop / Straighten</button>
         <button type="button" id="btn-scan-rotate" class="btn btn-outline" disabled>↻ Rotate Page</button>
         <button type="button" id="btn-scan-clear" class="btn btn-outline" disabled>Clear</button>
       </div>
     </div>
 
     <div class="panel">
-      <div class="preview-box">
+      <div id="crop-box" style="display:none;margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);text-align:center;">
+        <p style="margin:0 0 8px;font-size:0.85rem;font-weight:700;">Drag the 4 corners to document edges, then click Apply Crop</p>
+        <canvas id="crop-canvas" style="max-width:100%;max-height:380px;display:block;margin:0 auto;border-radius:8px;touch-action:none;cursor:crosshair;"></canvas>
+        <div class="btn-row" style="justify-content:center;margin-top:10px;">
+          <button type="button" id="btn-crop-apply" class="btn btn-primary">✓ Apply Crop</button>
+          <button type="button" id="btn-crop-auto" class="btn btn-outline">✨ Auto Detect</button>
+          <button type="button" id="btn-crop-reset" class="btn btn-outline">↺ Reset Full</button>
+          <button type="button" id="btn-crop-cancel" class="btn btn-outline">Cancel</button>
+        </div>
+      </div>
+
+      <div id="scan-preview-box" class="preview-box">
         <span id="scan-preview-placeholder" style="color:var(--text-muted);">Scanned page preview will appear here.</span>
         <img id="scan-preview-img" alt="Scanned document preview" style="display:none;">
       </div>
@@ -123,5 +135,6 @@
 {% block scripts %}
 <script src="/static/js/image-engine.js" defer></script>
 <script src="/static/js/pdf-engine.js" defer></script>
+<script src="/static/js/perspective-crop.js" defer></script>
 <script src="/static/js/scanner-ui.js" defer></script>
 {% endblock %}
