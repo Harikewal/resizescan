@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — {{ app_name }}{% endblock %}
+{% block description %}Read {{ app_name }}'s Privacy Policy: 100% in-browser photo and PDF processing with zero server uploads, camera permission rules, and Google AdSense disclosures.{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>Privacy Policy</span></div>
+
+  <div class="content-box" style="margin-top:0;">
+    <h1>Privacy Policy</h1>
+    <p style="color:var(--text-muted);"><strong>Last Updated:</strong> November 2026 • Applies to {{ app_name }} web portal and future companion apps.</p>
+
+    <div class="info-note" style="margin-bottom:20px;">
+      <strong>Privacy Summary:</strong> {{ app_name }} processes your photos, signatures, scanned documents, age calculations, and resumes <strong>100% locally inside your browser</strong>. Your files are never uploaded to, viewed by, or stored on our servers.
+    </div>
+
+    <h2>1. Files, Photos &amp; Documents (Zero Server Uploads)</h2>
+    <p>When you use our Photo Resizers, Signature Enhancer, Passport Photo A4 Sheet Maker, Image Format Converter, Image-to-PDF Converter, Document Scanner, Exam Age Calculator, or ATS Resume Maker:</p>
+    <ul>
+      <li>All image rendering, cropping, compression, and PDF generation run directly on your device using HTML5 Canvas and client-side JavaScript.</li>
+      <li>No photographs, signatures, marksheets, identity cards, or PDFs are transmitted to our backend or third-party cloud storage.</li>
+      <li>Exported JPG files automatically strip embedded EXIF/GPS camera metadata for extra privacy before saving to your device.</li>
+      <li>Processed data stays only in your browser's temporary memory and disappears when you clear the tool, refresh, or close the tab.</li>
+    </ul>
+
+    <h2>2. Camera Permission (Document Scanner)</h2>
+    <p>If you choose to use the optional <strong>Live Webcam Scan</strong> or <strong>Mobile Camera</strong> feature on the Document Scanner page:</p>
+    <ul>
+      <li>Camera access is triggered only when you explicitly click the camera button and grant browser permission.</li>
+      <li>The live video feed stays strictly inside your local browser window — no video or audio is recorded or sent over the network.</li>
+      <li>As soon as you click <strong>Capture Page</strong> or <strong>Close Camera</strong>, all camera media tracks are stopped immediately. {{ app_name }} never requests microphone or GPS location permissions.</li>
+    </ul>
+
+    <h2>3. Information You Voluntarily Provide (Contact Form)</h2>
+    <p>If you submit a message through our <a href="/contact">Contact page</a>, we collect only the name, email address, and message you enter. We use this information solely to respond to your support query or preset request. We never sell, rent, or trade your contact details to third parties.</p>
+
+    <h2>4. Local Storage, Service Worker &amp; Security Logs</h2>
+    <ul>
+      <li><strong>Browser Preferences:</strong> We store your Light/Dark theme selection in your browser's <code>localStorage</code> so your preferred appearance stays saved across visits.</li>
+      <li><strong>Offline PWA Cache:</strong> Our Service Worker caches core static app scripts and styles locally so pages load faster.</li>
+      <li><strong>Security &amp; Abuse Prevention:</strong> Like standard web servers, temporary network request metadata (such as IP rate-limit counters on POST endpoints) may be processed in memory strictly to block spam and automated abuse.</li>
+    </ul>
+
+    <h2>5. Advertising &amp; Third-Party Cookies</h2>
+    <p>To keep {{ app_name }} free for everyone, we may display advertisements served by third-party ad networks such as <strong>Google AdSense</strong> (once enabled).</p>
+    <ul>
+      <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</li>
+      <li>Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet.</li>
+      <li>You may opt out of personalized advertising by visiting Google's Ads Settings or adjusting cookie settings in your browser.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>{{ app_name }} does not require account registration and does not knowingly collect personal information from children under 13. If you believe a child has submitted personal contact details via the Contact form, please contact us so we can delete it promptly.</p>
+
+    <h2>7. Your Rights &amp; Data Deletion</h2>
+    <p>Because we do not store your uploaded documents or require user accounts, there are no stored files to delete. If you have submitted a message via our Contact form and would like it updated or removed, please reach out through the <a href="/contact">Contact page</a>.</p>
+
+    <h2>8. Updates &amp; Contact</h2>
+    <p>We may update this Privacy Policy as new tools or features are added. Any changes will be reflected on this page with an updated revision date. For any privacy questions, please visit our <a href="/contact">Contact page</a> or review our <a href="/disclaimer">Disclaimer</a> and <a href="/terms">Terms of Use</a>.</p>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}About {{ app_name }} — Private Photo, Scan &amp; PDF Tools{% endblock %}
+{% block description %}Learn how {{ app_name }} helps students, job seekers, and small businesses resize exam photos, scan documents to PDF, and prepare forms privately in-browser.{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About {{ app_name }}",
+  "url": "{{ site_url }}/about",
+  "description": "Privacy-first browser utility platform for document scanning, photo resizing, PDF creation, and career tools."
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>About {{ app_name }}</span></div>
+
+  <section class="hero" style="padding:26px 0 24px;">
+    <div class="trust-pill">🔒 Privacy-First Utility Suite • Zero File Storage</div>
+    <h1>Built to Make Document &amp; Form Prep Simple, Fast &amp; Private</h1>
+    <p>{{ app_name }} brings together essential photo resizing, document scanning, PDF conversion, and career tools in one clean, ad-light workspace — designed so your personal documents never leave your device.</p>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="section-head">
+      <h2>Who {{ app_name }} Is Built For</h2>
+      <span>Designed for everyday speed on mobile &amp; desktop</span>
+    </div>
+    <div class="features-grid">
+      <div class="feature-box">
+        <strong>🎓 Students &amp; Exam Aspirants</strong>
+        <p>Format photographs, signatures, 4×6 postcard photos, thumb impressions, and check exact cutoff-date age eligibility for major entrance and recruitment portals.</p>
+      </div>
+      <div class="feature-box">
+        <strong>🏪 Cyber Cafes &amp; Citizens</strong>
+        <p>Prepare NSDL/UTIITSL PAN photos &amp; signatures, clean dark paper shadows on marksheets, and generate 300-DPI printable A4 passport photo sheets in seconds.</p>
+      </div>
+      <div class="feature-box">
+        <strong>💼 Job Seekers &amp; Professionals</strong>
+        <p>Convert WebP/PNG screenshots to clean JPG, strip hidden camera GPS/EXIF metadata, and build recruiter-ready single-page ATS resumes with zero watermarks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>How We Protect Your Privacy &amp; Speed</h2>
+      <span>No cloud uploads, no forced logins</span>
+    </div>
+    <div class="features-grid">
+      <div class="feature-box">
+        <strong>1. 100% Browser Processing</strong>
+        <p>All cropping, KB compression, signature cleaning, Magic Scan shadow removal, and PDF assembly run locally inside your browser using HTML5 Canvas &amp; JavaScript.</p>
+      </div>
+      <div class="feature-box">
+        <strong>2. Automatic EXIF &amp; GPS Removal</strong>
+        <p>Every converted or resized image strips hidden location coordinates and camera metadata before saving to your device.</p>
+      </div>
+      <div class="feature-box">
+        <strong>3. Exact Target KB Precision</strong>
+        <p>Smart binary-search compression targets strict portal limits (such as 10–20 KB, 20–50 KB, 30–49 KB, or under 300 KB PDFs) while keeping text sharp.</p>
+      </div>
+      <div class="feature-box">
+        <strong>4. Lightweight &amp; Installable</strong>
+        <p>Built with compressed static assets and Progressive Web App (PWA) support so tools load fast even on mobile data and work reliably.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-box">
+    <h2>Available Tools on {{ app_name }} ({{ tools|length }} Tools)</h2>
+    <p style="color:var(--text-muted);margin-top:0;">Every tool below is free to use without creating an account:</p>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Category</th>
+          <th>What It Helps With</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tools %}
+        <tr>
+          <td><a href="/tools/{{ t.slug }}"><strong>{{ t.icon }} {{ t.name }}</strong></a></td>
+          <td>{{ t.category }}</td>
+          <td>{{ t.short_desc }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="content-box">
+    <h2>Independence &amp; Transparency</h2>
+    <p>{{ app_name }} is an independent utility platform and is <strong>not affiliated with or endorsed by any government agency, examination board, or official portal</strong>. Official rules and dimensions can change; please review our <a href="/disclaimer">Disclaimer</a>, <a href="/privacy-policy">Privacy Policy</a>, and <a href="/terms">Terms of Use</a> for full details.</p>
+    <div class="btn-row">
+      <a href="/" class="btn btn-primary">Explore All {{ tools|length }} Tools</a>
+      <a href="/contact" class="btn btn-outline">Suggest a Tool / Contact Us</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

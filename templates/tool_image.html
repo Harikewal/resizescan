@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block data_tool %}{{ tool.tool_key }}{% endblock %}
+
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div id="preset-tabs" class="preset-tabs"></div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload image">
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
+        <strong>Click or Drag &amp; Drop Image Here</strong>
+        <span>Supports JPG, PNG, WebP • 100% Private (Processed in Browser)</span>
+      </div>
+
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field"><label for="opt-width">Width</label><input type="number" id="opt-width" step="0.1" min="1"></div>
+        <div class="field"><label for="opt-height">Height</label><input type="number" id="opt-height" step="0.1" min="1"></div>
+        <div class="field">
+          <label for="opt-unit">Unit</label>
+          <select id="opt-unit">
+            {% for val, label in tool.units %}
+            <option value="{{ val }}" {% if val == tool.default_unit %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field"><label for="opt-max-kb">Target Max Size (KB)</label><input type="number" id="opt-max-kb" min="5" max="5000"></div>
+        <div class="field"><label for="opt-min-kb">Min Size (KB)</label><input type="number" id="opt-min-kb" min="0" max="2000"></div>
+        <div class="field">
+          <label for="opt-fit">Fit Mode</label>
+          <select id="opt-fit">
+            <option value="cover" {% if tool.default_fit == 'cover' %}selected{% endif %}>Auto-Crop Fill</option>
+            <option value="contain" {% if tool.default_fit == 'contain' %}selected{% endif %}>Fit Full Image (White Border)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="opt-format">Output Format</label>
+          <select id="opt-format">
+            <option value="image/jpeg" selected>JPG / JPEG (Portals)</option>
+            <option value="image/png">PNG (Lossless)</option>
+            <option value="image/webp">WebP (Lightweight)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="opt-zoom">Crop Zoom</label>
+          <input type="range" id="opt-zoom" min="0.8" max="2.0" step="0.05" value="1">
+        </div>
+        <div class="field full">
+          <label class="checkbox-row">
+            <input type="checkbox" id="opt-keep-aspect">
+            <span>Keep original photo aspect ratio (auto-adjust height)</span>
+          </label>
+        </div>
+
+        <div id="stamp-group" style="display:contents;">
+          <div class="field"><label for="opt-stamp-name">Name on Photo (Optional)</label><input type="text" id="opt-stamp-name" placeholder="e.g. RAHUL KUMAR" maxlength="32"></div>
+          <div class="field"><label for="opt-stamp-date">Date of Photo / DOP (Optional)</label><input type="text" id="opt-stamp-date" placeholder="e.g. 25-11-2026" maxlength="16"></div>
+        </div>
+
+        <div id="sig-group" style="display:none;">
+          <div class="field full">
+            <label class="checkbox-row">
+              <input type="checkbox" id="opt-sig-enhance">
+              <span>Clean paper background &amp; darken signature ink</span>
+            </label>
+          </div>
+          <div class="field full">
+            <label for="opt-sig-threshold">Ink Contrast Threshold</label>
+            <input type="range" id="opt-sig-threshold" min="100" max="210" value="155">
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-process" class="btn btn-primary">Apply &amp; Resize</button>
+        <button type="button" id="btn-rotate" class="btn btn-outline">↻ Rotate 90°</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="preview-box">
+        <span id="preview-placeholder" style="color:var(--text-muted);">Preview will appear here after selecting an image.</span>
+        <img id="preview-img" alt="Resized preview" style="display:none;">
+      </div>
+      <div class="stats-row">
+        <span id="stat-original" class="stat-pill">Original: —</span>
+        <span id="stat-output" class="stat-pill">Ready Size: —</span>
+        <span id="stat-dims" class="stat-pill">Output: —</span>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="btn-download" class="btn btn-accent" disabled>⬇ {{ tool.download_label }}</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+      <div class="info-note">
+        <strong>100% Private &amp; Independent:</strong> Processing happens inside your browser; GPS/EXIF metadata is stripped automatically. Not affiliated with any government authority.
+      </div>
+    </div>
+  </section>
+
+  {% if tool.specs or tool.faqs %}
+  <section class="content-box">
+    <h2>{{ tool.spec_title }}</h2>
+    {% if tool.specs %}
+    <table class="spec-table">
+      <thead><tr><th>Document</th><th>Dimensions</th><th>File Size</th><th>Format</th></tr></thead>
+      <tbody>
+        {% for doc, dim, kb, fmt in tool.specs %}
+        <tr><td>{{ doc }}</td><td>{{ dim }}</td><td>{{ kb }}</td><td>{{ fmt }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if tool.faqs %}
+    <div class="faq-list">
+      {% for q, a in tool.faqs %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/image-engine.js" defer></script>
+<script src="/static/js/tool-configs.js" defer></script>
+<script src="/static/js/tool-ui.js" defer></script>
+{% endblock %}

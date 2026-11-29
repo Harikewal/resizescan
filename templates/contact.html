@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Contact {{ app_name }} — Support &amp; Preset Requests{% endblock %}
+{% block description %}Contact {{ app_name }} to suggest an exam photo or PDF size preset, report a bug, or ask support questions about our free privacy-first tools.{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>Contact Us</span></div>
+
+  <section class="tool-header">
+    <h1>Contact {{ app_name }}</h1>
+    <p>Need a new exam photo/PDF preset, found a bug, or want to share feedback? Send us a message directly below.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      {% if submitted %}
+      <div class="info-note" style="margin-top:0;margin-bottom:16px;border-left-color:var(--accent);background:var(--accent-soft);">
+        <strong>Thank you!</strong> Your message has been saved securely in our database. We will review it shortly.
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="info-note" style="margin-top:0;margin-bottom:16px;border-left-color:var(--danger);background:var(--warn-soft);">
+        <strong>Error:</strong> {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="post" action="/contact" class="form-grid">
+        <div class="field full">
+          <label for="c-topic">Topic</label>
+          <select id="c-topic" name="topic">
+            <option value="Exam Preset Request" {% if form_topic == 'Exam Preset Request' %}selected{% endif %}>Request New Exam / Portal Preset</option>
+            <option value="Bug Report" {% if form_topic == 'Bug Report' %}selected{% endif %}>Report a Bug or Size Issue</option>
+            <option value="General Feedback" {% if form_topic == 'General Feedback' %}selected{% endif %}>General Feedback / Feature Idea</option>
+            <option value="Business Inquiry" {% if form_topic == 'Business Inquiry' %}selected{% endif %}>Business / Advertising Inquiry</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="c-name">Your Name</label>
+          <input type="text" id="c-name" name="name" required minlength="2" maxlength="80" placeholder="Rahul Kumar" value="{{ form_name }}">
+        </div>
+
+        <div class="field">
+          <label for="c-email">Your Email</label>
+          <input type="email" id="c-email" name="email" required maxlength="120" placeholder="you@example.com" value="{{ form_email }}">
+        </div>
+
+        <div class="field full">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="5" required minlength="5" maxlength="1500" placeholder="Example: Please add UP Police Constable photo preset (20-50 KB)...">{{ form_msg }}</textarea>
+        </div>
+
+        <div class="field full">
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:1.2rem;">How We Can Help</h2>
+      <div class="features-grid" style="grid-template-columns:1fr;gap:12px;">
+        <div class="feature-box">
+          <strong>📋 Request an Exam Preset</strong>
+          <p>Share the exam name, required dimensions (px/cm), and KB limit — we usually add new presets within 24–48 hours.</p>
+        </div>
+        <div class="feature-box">
+          <strong>🛠️ Report a Bug</strong>
+          <p>Mention your browser/phone model and which tool page you were using so we can fix it fast.</p>
+        </div>
+        <div class="feature-box">
+          <strong>🔒 Safe &amp; Spam-Protected</strong>
+          <p>Your contact details are stored securely only to reply to your request — never shared or sold. Protected by same-origin validation and rate limiting.</p>
+        </div>
+      </div>
+
+      {% if contact_email and not contact_email.endswith('.example') %}
+      <div class="info-note">
+        <strong>Direct Support Email:</strong> <code>{{ contact_email }}</code>
+      </div>
+      {% endif %}
+
+      <ul class="bullet-list" style="margin-bottom:14px;">
+        <li><strong>New Exam Presets:</strong> Send us official dimension &amp; KB notification requirements for any State PSC, University, or recruitment portal.</li>
+        <li><strong>Bug Reports:</strong> Mention your browser (Chrome, Safari, Edge) and device so we can reproduce and fix issues quickly.</li>
+        <li><strong>Privacy &amp; Compliance:</strong> For questions about cookies, Google AdSense, or removing a prior contact inquiry, please message us directly.</li>
+      </ul>
+      <div class="btn-row">
+        <a href="/about" class="btn btn-outline">About {{ app_name }}</a>
+        <a href="/privacy-policy" class="btn btn-outline">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% if tool.faqs %}
+<section class="content-box">
+  <h2>{{ tool.spec_title or (tool.name ~ " — Guide & FAQs") }}</h2>
+  <div class="faq-list">
+    {% for q, a in tool.faqs %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>{{ q }}</summary>
+      <p>{{ a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

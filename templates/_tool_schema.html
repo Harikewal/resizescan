@@ -1,0 +1,47 @@
+<script type="application/ld+json">
+{{
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": tool.name,
+    "url": site_url ~ "/tools/" ~ tool.slug,
+    "description": tool.seo_desc,
+    "applicationCategory": "FinanceApplication" if tool.tool_key == "rent-receipt" else ("EducationalApplication" if tool.tool_key == "typing" else ("BusinessApplication" if tool.category == "Business & Tax" else "UtilityApplication")),
+    "operatingSystem": "All",
+    "browserRequirements": "Requires modern web browser with HTML5 Canvas",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}
+  } | tojson
+}}
+</script>
+<script type="application/ld+json">
+{{
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": site_url ~ "/"},
+      {"@type": "ListItem", "position": 2, "name": tool.name, "item": site_url ~ "/tools/" ~ tool.slug}
+    ]
+  } | tojson
+}}
+</script>
+{% if tool.faqs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for q, a in tool.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ q | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ a | tojson }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block data_tool %}{{ tool.tool_key }}{% endblock %}
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div id="preset-tabs" class="preset-tabs"></div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button">
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
+        <strong>Upload Single Passport Photo</strong>
+        <span>Generates 2480×3508 px (300 DPI A4) ready-to-print JPG</span>
+      </div>
+
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field"><label for="opt-width">Photo Width (cm)</label><input type="number" id="opt-width" step="0.1" min="2" max="8"></div>
+        <div class="field"><label for="opt-height">Photo Height (cm)</label><input type="number" id="opt-height" step="0.1" min="2" max="8"></div>
+        <div class="field">
+          <label for="opt-sheet-count">Photos on A4 Sheet</label>
+          <select id="opt-sheet-count">
+            <option value="8" selected>8 Photos (4 × 2)</option>
+            <option value="6">6 Photos (3 × 2)</option>
+            <option value="12">12 Photos (4 × 3)</option>
+            <option value="24">24 Photos (4 × 6)</option>
+          </select>
+        </div>
+        <div class="field"><label for="opt-max-kb">Sheet Max Size (KB)</label><input type="number" id="opt-max-kb" value="2000" min="300" max="5000"></div>
+
+        <div id="stamp-group" style="display:contents;">
+          <div class="field"><label for="opt-stamp-name">Name on Photos (Optional)</label><input type="text" id="opt-stamp-name" placeholder="e.g. AMIT SINGH" maxlength="32"></div>
+          <div class="field"><label for="opt-stamp-date">Date on Photos (Optional)</label><input type="text" id="opt-stamp-date" placeholder="e.g. 25-11-2026" maxlength="16"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-process" class="btn btn-primary">Generate A4 Sheet</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="preview-box">
+        <span id="preview-placeholder" style="color:var(--text-muted);">A4 Sheet preview will appear here.</span>
+        <img id="preview-img" alt="Printable A4 passport sheet preview" style="display:none;">
+      </div>
+      <div class="stats-row">
+        <span id="stat-original" class="stat-pill">Original: —</span>
+        <span id="stat-output" class="stat-pill">Sheet Size: —</span>
+        <span id="stat-dims" class="stat-pill">Resolution: 2480×3508 px</span>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="btn-download" class="btn btn-accent" disabled>⬇ Download Print Sheet</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+    </div>
+  </section>
+  {% include "_tool_faq.html" %}
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/image-engine.js" defer></script>
+<script src="/static/js/tool-configs.js" defer></script>
+<script src="/static/js/tool-ui.js" defer></script>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel no-print">
+      <div class="form-grid">
+        <div class="field">
+          <label for="inv-doc-type">Document Type</label>
+          <select id="inv-doc-type">
+            <option value="TAX INVOICE" selected>Tax Invoice (GST)</option>
+            <option value="INVOICE">Simple Bill / Invoice</option>
+            <option value="QUOTATION">Quotation / Estimate</option>
+          </select>
+        </div>
+        <div class="field"><label for="inv-number">Invoice / Quote No.</label><input type="text" id="inv-number" value="INV-2026-001" maxlength="32"></div>
+        <div class="field"><label for="inv-date">Invoice Date</label><input type="date" id="inv-date"></div>
+        <div class="field"><label for="inv-biz-gstin">Your GSTIN (Optional)</label><input type="text" id="inv-biz-gstin" placeholder="e.g. 08ABCDE1234F1Z5" maxlength="15"></div>
+        <div class="field"><label for="inv-biz-name">Your Business / Name</label><input type="text" id="inv-biz-name" value="Apex Digital Services" maxlength="80"></div>
+        <div class="field"><label for="inv-biz-addr">Business City / Phone</label><input type="text" id="inv-biz-addr" value="Jaipur, Rajasthan • +91 98765 43210" maxlength="120"></div>
+        <div class="field"><label for="inv-client-name">Bill To (Client Name)</label><input type="text" id="inv-client-name" value="Client Enterprise Pvt Ltd" maxlength="80"></div>
+        <div class="field"><label for="inv-client-addr">Client Address / Phone</label><input type="text" id="inv-client-addr" value="New Delhi, India" maxlength="120"></div>
+
+        <div class="field">
+          <label for="inv-gst-rate">GST Rate</label>
+          <select id="inv-gst-rate">
+            <option value="0">0% (No GST)</option>
+            <option value="5">5% GST</option>
+            <option value="12">12% GST</option>
+            <option value="18" selected>18% GST</option>
+            <option value="28">28% GST</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inv-gst-type">Tax Mode</label>
+          <select id="inv-gst-type">
+            <option value="cgst_sgst" selected>CGST + SGST (Same State)</option>
+            <option value="igst">IGST (Inter-State)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Line Items (Description • Qty • Rate ₹)</label>
+          <div id="inv-items-list"></div>
+          <button type="button" id="btn-inv-add-item" class="btn btn-outline" style="margin-top:4px;padding:7px 12px;font-size:0.86rem;">+ Add Line Item</button>
+        </div>
+
+        <div class="field full">
+          <label for="inv-notes">Payment / UPI / Bank Notes (Optional)</label>
+          <input type="text" id="inv-notes" value="Pay via UPI or Bank Transfer within 7 days. Thank you for your business!" maxlength="200">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-inv-print" class="btn btn-accent">🖨️ Save Invoice PDF / Print</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+    </div>
+
+    <div class="panel print-only-area" style="background:#ffffff;color:#0f172a;">
+      <div id="inv-preview"></div>
+    </div>
+  </section>
+
+  {% if tool.faqs %}
+  <section class="content-box">
+    <h2>{{ tool.spec_title }}</h2>
+    <div class="faq-list">
+      {% for q, a in tool.faqs %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/invoice-maker.js" defer></script>
+{% endblock %}

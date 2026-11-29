@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ app_name }} — {{ app_tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Free, 100% private in-browser tools to resize SSC, UPSC, PAN &amp; NEET photos to exact KB, scan documents to PDF, build resumes, and calculate exam age.{% endblock %}">
+  <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+  <link rel="canonical" href="{{ site_url }}{{ request.url.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ app_name }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:url" content="{{ site_url }}{{ request.url.path }}">
+  <meta property="og:image" content="{{ site_url }}/static/icons/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ app_name }} — {{ app_tagline }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ self.title() }}">
+  <meta name="twitter:description" content="{{ self.description() }}">
+  <meta name="twitter:image" content="{{ site_url }}/static/icons/og-card.png?v=1">
+  <link rel="icon" type="image/svg+xml" href="/static/icons/icon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/static/css/styles.css?v=7">
+  {% block head_extra %}{% endblock %}
+</head>
+<body data-tool="{% block data_tool %}{% endblock %}">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <img src="/static/icons/icon.svg?v=3" alt="" width="34" height="34" decoding="async" style="border-radius:9px;flex-shrink:0;">
+        <span>{{ app_name }}</span>
+      </a>
+      <nav class="nav-links" id="main-nav-links" aria-label="Main Navigation">
+        <a href="/" {% if active_nav == 'home' %}aria-current="page"{% endif %}>All Tools</a>
+        <a href="/tools/ssc-photo-resizer" {% if active_nav == 'ssc-photo-resizer' %}aria-current="page"{% endif %}>SSC Resizer</a>
+        <a href="/tools/document-scanner" {% if active_nav == 'document-scanner' %}aria-current="page"{% endif %}>Doc Scanner</a>
+        <a href="/tools/image-to-pdf" {% if active_nav == 'image-to-pdf' %}aria-current="page"{% endif %}>Image to PDF</a>
+        <a href="/tools/passport-photo-sheet" {% if active_nav == 'passport-photo-sheet' %}aria-current="page"{% endif %}>A4 Photo Sheet</a>
+        <a href="/tools/typing-speed-test" {% if active_nav == 'typing-speed-test' %}aria-current="page"{% endif %}>Typing Test</a>
+        <a href="/about" {% if active_nav == 'about' %}aria-current="page"{% endif %}>About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-label="Toggle menu">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text);">{{ app_name }}</strong>
+          <p style="margin:8px 0 0;">Fast, free, and 100% private utility portal for exam forms, students, job seekers, and cyber cafes.</p>
+        </div>
+        <div>
+          <strong style="color:var(--text);">Popular Tools</strong>
+          <ul class="footer-links">
+            <li><a href="/tools/ssc-photo-resizer">SSC Photo &amp; Sign Resizer</a></li>
+            <li><a href="/tools/pan-card-resizer">PAN Card Photo &amp; Sign</a></li>
+            <li><a href="/tools/document-scanner">Document Scanner to PDF</a></li>
+            <li><a href="/tools/typing-speed-test">Exam Typing Speed Test</a></li>
+            <li><a href="/tools/rent-receipt-generator">HRA Rent Receipt PDF</a></li>
+            <li><a href="/tools/invoice-generator">GST Invoice Maker PDF</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--text);">Trust &amp; Legal</strong>
+          <ul class="footer-links">
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 {{ app_name }}. Independent Utility Portal (Not affiliated with any government agency).</span>
+        <button type="button" class="icon-btn" data-share-tool>📲 Share on WhatsApp</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/site.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

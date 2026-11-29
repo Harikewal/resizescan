@@ -1,0 +1,22 @@
+{% if affiliate_items %}
+<section class="content-box no-print" style="margin-top:22px;">
+  <div class="section-head" style="margin-bottom:12px;">
+    <h2>Recommended Resources</h2>
+    <span style="font-size:0.82rem;">Partner links • Zero extra cost to you</span>
+  </div>
+  <div class="features-grid">
+    {% for item in affiliate_items %}
+    <div class="feature-box" style="display:flex;flex-direction:column;gap:8px;justify-content:space-between;">
+      <div>
+        <span class="badge">{{ item.badge }}</span>
+        <strong style="margin-top:8px;">{{ item.title }}</strong>
+        <p>{{ item.desc }}</p>
+      </div>
+      <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-outline" style="align-self:flex-start;padding:7px 12px;font-size:0.86rem;">
+        {{ item.cta }}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

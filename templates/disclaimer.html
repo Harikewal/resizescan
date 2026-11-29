@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Disclaimer &amp; Trademark Notice — {{ app_name }}{% endblock %}
+{% block description %}Read {{ app_name }}'s official Disclaimer and Trademark Notice: independent photo, scanner, and PDF formatting utility not affiliated with any government authority.{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>Disclaimer</span></div>
+
+  <div class="content-box" style="margin-top:0;">
+    <h1>Disclaimer &amp; Trademark Notice</h1>
+    <p style="color:var(--text-muted);"><strong>Last Updated:</strong> November 2026 • Applies to all tools and guides on {{ app_name }}.</p>
+
+    <div class="info-note" style="margin-bottom:20px;">
+      <strong>Important Notice:</strong> {{ app_name }} is an <strong>independent, private utility platform</strong>. We are <strong>NOT</strong> a government website, recruitment board, or official application portal, and we do not collect or submit application forms on anyone's behalf.
+    </div>
+
+    <h2>1. No Government or Institutional Affiliation</h2>
+    <p>{{ app_name }} is not affiliated with, endorsed by, sponsored by, or connected to the Staff Selection Commission (SSC), Union Public Service Commission (UPSC), Railway Recruitment Boards (RRB), Institute of Banking Personnel Selection (IBPS), National Testing Agency (NTA / NEET / JEE), NSDL (Protean), UTIITSL, Passport Seva, State Public Service Commissions, or any central or state government department.</p>
+
+    <h2>2. Trademark &amp; Reference Notice</h2>
+    <p>All exam names, organization titles, and portal names referenced across {{ app_name }} (such as SSC, UPSC, RRB, IBPS, NTA, PAN, or Passport) belong strictly to their respective owners and authorities. They are mentioned solely for descriptive compatibility purposes so users can select standard dimension and file-size presets more easily.</p>
+
+    <h2>3. Verify Latest Official Notifications</h2>
+    <p>Recruitment boards and official portals regularly revise photograph rules (such as introducing live webcam capture, specific background rules, name/date strip requirements, KB limits, and age cutoff dates). While we strive to keep presets up to date, {{ app_name }} makes no guarantee that every preset reflects sudden notification changes.</p>
+    <p><strong>Always verify your downloaded photo, signature, PDF, and age eligibility against the latest official notification before final form submission.</strong></p>
+
+    <h2>4. Utility Tools Provided "As-Is"</h2>
+    <ul>
+      <li><strong>Image &amp; PDF Formatting:</strong> Please inspect the preview and downloaded file quality before uploading it to any external portal.</li>
+      <li><strong>Exam Age Eligibility Calculator:</strong> Results are informational estimates based on dates and relaxation rules you enter; final eligibility is determined strictly by the examining authority.</li>
+      <li><strong>ATS Resume Maker:</strong> Sample templates and placeholder text are provided purely as formatting examples.</li>
+    </ul>
+
+    <h2>5. External Links &amp; Future Advertisements</h2>
+    <p>{{ app_name }} may contain advertisements or external reference links in the future to keep core tools free. We do not control or assume responsibility for the content, privacy practices, or policies of any third-party external websites.</p>
+
+    <h2>6. Questions or Corrections</h2>
+    <p>If you notice an outdated exam preset or want to report a correction, please let us know via our <a href="/contact">Contact page</a>. You can also review our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms of Use</a>.</p>
+
+    <div class="btn-row">
+      <a href="/" class="btn btn-primary">Back to All Tools</a>
+      <a href="/contact" class="btn btn-outline">Report a Preset Update</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

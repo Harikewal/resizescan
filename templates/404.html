@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — {{ app_name }}{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<main class="container" style="padding:48px 18px;text-align:center;">
+  <div class="content-box" style="max-width:620px;margin:0 auto;">
+    <div style="font-size:2.6rem;">🔍</div>
+    <h1 style="margin:8px 0;">Page Not Found (404)</h1>
+    <p style="color:var(--text-muted);">The tool or page you are looking for might have moved. Try one of our popular tools below:</p>
+    <div class="btn-row" style="justify-content:center;margin-top:18px;">
+      <a href="/" class="btn btn-primary">All Tools Home</a>
+      <a href="/tools/document-scanner" class="btn btn-outline">Doc Scanner</a>
+      <a href="/tools/ssc-photo-resizer" class="btn btn-outline">SSC Resizer</a>
+      <a href="/tools/pan-card-resizer" class="btn btn-outline">PAN Card Resizer</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

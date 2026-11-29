@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Terms of Use — {{ app_name }}{% endblock %}
+{% block description %}Read ResizeScan's Terms of Use: free in-browser photo resizing, PDF scanning, and tax document tools provided as-is with zero file storage.{% endblock %}
+
+{% block content %}
+<main class="container" style="padding-top:24px;">
+  <div class="content-box" style="margin-top:0;">
+    <h1>Terms of Use</h1>
+    <p><em>Last Updated: November 2026</em></p>
+    <p>Welcome to <strong>{{ app_name }}</strong>. By accessing or using our website and free browser-based utilities, you agree to the following Terms of Use. If you do not agree with any part of these terms, please discontinue using the site.</p>
+
+    <h2>1. Permitted Personal &amp; Commercial Use</h2>
+    <p>{{ app_name }} provides free client-side tools to help students, job applicants, small businesses, and cyber cafes resize exam photos, clean signatures, scan documents to PDF, build resumes, practice typing, and generate HRA rent receipts or GST invoices. You may use generated files for lawful personal, academic, and business purposes without attribution or watermark restrictions.</p>
+
+    <h2>2. Client-Side Processing &amp; User Verification</h2>
+    <p>All photo resizing, PDF conversion, age calculation, and document formatting run locally inside your browser using HTML5 Canvas and JavaScript. Because official exam bodies (such as SSC, UPSC, RRB, IBPS, NTA, Protean/NSDL, and UTIITSL) periodically update their file size and pixel rules, <strong>you are responsible for verifying</strong> your final downloaded photo, signature, PDF, or tax document against the latest official notification before submitting it.</p>
+
+    <h2>3. No Government or Official Affiliation</h2>
+    <p>{{ app_name }} is an independent utility platform and is <strong>not affiliated with, endorsed by, or connected to</strong> any government department, recruitment commission, income tax authority, or private brand referenced for compatibility presets.</p>
+
+    <h2>4. Acceptable Use &amp; Service Availability</h2>
+    <p>You agree not to automate abusive traffic, attempt to disrupt site availability, reverse-engineer security protections, or submit spam through our contact form. We reserve the right to modify, improve, or discontinue any tool preset at any time without prior notice.</p>
+
+    <h2>5. Disclaimer of Warranties &amp; Liability</h2>
+    <p>All utilities are provided on an "as-is" and "as-available" basis without warranties of any kind. {{ app_name }} shall not be liable for missed exam deadlines, rejected form uploads, tax filing errors, or data loss arising from device or browser issues.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have questions about these Terms of Use, please reach out via our <a href="/contact">Contact Us</a> page.</p>
+  </div>
+</main>
+{% endblock %}

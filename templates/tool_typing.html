@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="panel">
+    <div id="typing-exam-tabs" class="preset-tabs">
+      <button type="button" class="preset-btn active" data-typing-exam="chsl">SSC CHSL (35 WPM)</button>
+      <button type="button" class="preset-btn" data-typing-exam="cgl">SSC CGL DEST (27 WPM)</button>
+      <button type="button" class="preset-btn" data-typing-exam="rrb">RRB NTPC (30 WPM)</button>
+      <button type="button" class="preset-btn" data-typing-exam="practice">Quick 1-Min Test</button>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:14px;">
+      <div class="field">
+        <label for="typing-duration">Test Duration</label>
+        <select id="typing-duration">
+          <option value="1">1 Minute (Quick Check)</option>
+          <option value="2">2 Minutes</option>
+          <option value="5" selected>5 Minutes (Practice)</option>
+          <option value="10">10 Minutes (SSC / RRB Real)</option>
+          <option value="15">15 Minutes (SSC CGL DEST)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="typing-passage">Select Passage</label>
+        <select id="typing-passage"></select>
+      </div>
+      <div class="field full">
+        <label class="checkbox-row">
+          <input type="checkbox" id="typing-allow-backspace" checked>
+          <span>Allow Backspace (Standard SSC/RRB mode — uncheck for strict error drill)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="stats-row" style="justify-content:flex-start;margin-bottom:14px;">
+      <span class="stat-pill">⏱️ Time: <strong id="tt-timer">05:00</strong></span>
+      <span class="stat-pill good">⚡ Net Speed: <strong id="tt-net-wpm">0 WPM</strong></span>
+      <span class="stat-pill">Gross: <strong id="tt-gross-wpm">0 WPM</strong></span>
+      <span class="stat-pill">🎯 Accuracy: <strong id="tt-accuracy">100%</strong></span>
+      <span class="stat-pill">⌨️ Keystrokes: <strong id="tt-keys">0</strong></span>
+    </div>
+
+    <div id="typing-prompt" class="typing-prompt" aria-label="Typing passage"></div>
+
+    <div class="field" style="margin-top:12px;">
+      <label for="typing-input">Start typing below (timer begins on your first keystroke)</label>
+      <textarea id="typing-input" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Click here and start typing the passage above..."></textarea>
+    </div>
+
+    <div id="tt-result-banner" style="display:none;margin-top:14px;"></div>
+
+    <div class="btn-row">
+      <button type="button" id="btn-typing-restart" class="btn btn-primary">↻ Restart Test</button>
+      <button type="button" id="btn-typing-next" class="btn btn-outline">Next Passage →</button>
+      <button type="button" id="btn-typing-finish" class="btn btn-outline" disabled>Submit &amp; Check Score</button>
+      <button type="button" id="btn-typing-share" class="btn btn-accent" style="display:none;">📲 Share Score on WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="content-box">
+    <h2>Your Recent Personal Best Scores (Saved on This Device)</h2>
+    <table class="spec-table">
+      <thead><tr><th>Date</th><th>Exam Mode</th><th>Net Speed</th><th>Accuracy</th></tr></thead>
+      <tbody id="tt-history-body"></tbody>
+    </table>
+  </section>
+
+  {% if tool.specs or tool.faqs %}
+  <section class="content-box">
+    <h2>{{ tool.spec_title }}</h2>
+    {% if tool.specs %}
+    <table class="spec-table">
+      <thead><tr><th>Exam</th><th>Required Speed</th><th>Test Duration</th><th>Notes</th></tr></thead>
+      <tbody>
+        {% for ex, spd, dur, note in tool.specs %}
+        <tr><td>{{ ex }}</td><td>{{ spd }}</td><td>{{ dur }}</td><td>{{ note }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if tool.faqs %}
+    <div class="faq-list">
+      {% for q, a in tool.faqs %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/typing-test.js" defer></script>
+{% endblock %}

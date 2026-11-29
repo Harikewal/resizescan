@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div id="pdf-dropzone" class="dropzone" tabindex="0" role="button">
+        <input type="file" id="pdf-file-input" accept="image/jpeg,image/png,image/webp" multiple>
+        <strong>Click or Drag &amp; Drop One or Multiple Images</strong>
+        <span>Supports JPG, PNG, WebP • Reorder pages below • Zero Server Upload</span>
+      </div>
+
+      <ul id="pdf-file-list" class="file-list"></ul>
+
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field">
+          <label for="pdf-page-mode">Page Layout</label>
+          <select id="pdf-page-mode">
+            <option value="a4" selected>A4 Page (Recommended)</option>
+            <option value="fit">Exact Image Size</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pdf-target-kb">Max PDF Size Limit</label>
+          <select id="pdf-target-kb">
+            <option value="0">High Quality (No Limit)</option>
+            <option value="100">Under 100 KB</option>
+            <option value="200">Under 200 KB</option>
+            <option value="300" selected>Under 300 KB (Most Govt Forms)</option>
+            <option value="500">Under 500 KB</option>
+            <option value="1000">Under 1 MB</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-build-pdf" class="btn btn-primary" disabled>Create PDF</button>
+        <button type="button" id="btn-clear-pdf" class="btn btn-outline" disabled>Clear All</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="preview-box">
+        <div style="font-size:2.4rem;">📄</div>
+        <strong id="pdf-status">Add one or more JPG/PNG images to create a PDF.</strong>
+        <span id="pdf-size-badge" class="stat-pill good" style="display:none;"></span>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="btn-download-pdf" class="btn btn-accent" disabled>⬇ Download PDF</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+    </div>
+  </section>
+  {% include "_tool_faq.html" %}
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/image-engine.js" defer></script>
+<script src="/static/js/pdf-engine.js" defer></script>
+<script src="/static/js/image-to-pdf-ui.js" defer></script>
+{% endblock %}

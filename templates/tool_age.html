@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="preset-tabs">
+        <button type="button" class="preset-btn active" data-age-preset data-min="18" data-max="27">SSC CGL / CHSL (18–27)</button>
+        <button type="button" class="preset-btn" data-age-preset data-min="21" data-max="32">UPSC CSE (21–32)</button>
+        <button type="button" class="preset-btn" data-age-preset data-min="18" data-max="30">RRB / Banking (18–30)</button>
+        <button type="button" class="preset-btn" data-age-preset data-min="18" data-max="23">GD Constable (18–23)</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field"><label for="age-dob">Your Date of Birth</label><input type="date" id="age-dob"></div>
+        <div class="field"><label for="age-cutoff">Exam Cutoff / Reference Date</label><input type="date" id="age-cutoff"></div>
+        <div class="field"><label for="age-min">Min Age (Years)</label><input type="number" id="age-min" value="18" min="14" max="45"></div>
+        <div class="field"><label for="age-max">Max General Age (Years)</label><input type="number" id="age-max" value="27" min="18" max="60"></div>
+        <div class="field full">
+          <label for="age-relax">Category Age Relaxation</label>
+          <select id="age-relax">
+            <option value="0">General / EWS (0 Years)</option>
+            <option value="3">OBC Non-Creamy Layer (+3 Years)</option>
+            <option value="5">SC / ST (+5 Years)</option>
+            <option value="10">PwBD General (+10 Years)</option>
+            <option value="13">PwBD OBC (+13 Years)</option>
+            <option value="15">PwBD SC / ST (+15 Years)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-calc-age" class="btn btn-primary">Check Eligibility</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div id="age-result" class="preview-box">
+        <span style="color:var(--text-muted);">Select your Date of Birth and click "Check Eligibility".</span>
+      </div>
+    </div>
+  </section>
+  {% include "_tool_faq.html" %}
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/age-calc.js" defer></script>
+{% endblock %}

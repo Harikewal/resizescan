@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div id="scan-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload document photos to scan">
+        <input type="file" id="scan-file-input" accept="image/jpeg,image/png,image/webp" multiple>
+        <input type="file" id="scan-camera-input" accept="image/*" capture="environment" style="display:none;">
+        <strong>Click or Drag &amp; Drop Document Photos</strong>
+        <span>Supports 1 or multiple pages • Removes shadows &amp; turns paper crisp white</span>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="btn-mobile-camera" class="btn btn-outline">📱 Take Photo (Mobile Camera)</button>
+        <button type="button" id="btn-live-camera" class="btn btn-outline">📷 Live Webcam Scan</button>
+      </div>
+
+      <div id="live-cam-box" style="display:none;margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);text-align:center;">
+        <video id="live-cam-video" autoplay playsinline style="width:100%;max-height:280px;border-radius:8px;background:#000;"></video>
+        <div class="btn-row" style="justify-content:center;margin-top:10px;">
+          <button type="button" id="btn-cam-snap" class="btn btn-primary">📸 Capture Page</button>
+          <button type="button" id="btn-cam-close" class="btn btn-outline">Close Camera</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:8px;">Scan Filter Mode</label>
+        <div id="scan-filter-tabs" class="preset-tabs">
+          <button type="button" class="preset-btn active" data-scan-filter="magic">✨ Magic Scan (Docs)</button>
+          <button type="button" class="preset-btn" data-scan-filter="bw">🖤 Crisp B&amp;W (Text)</button>
+          <button type="button" class="preset-btn" data-scan-filter="color">🎨 Natural Photo</button>
+          <button type="button" class="preset-btn" data-scan-filter="original">Original</button>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-muted);">
+          Tip: Use <strong>Magic Scan</strong> for papers/marksheets, <strong>Crisp B&amp;W</strong> for text notes, and <strong>Natural Photo / Original</strong> for faces or ID photos.
+        </p>
+      </div>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label for="scan-strength">Shadow Clean / Whiteness Strength</label>
+          <input type="range" id="scan-strength" min="15" max="90" value="50">
+        </div>
+        <div class="field">
+          <label for="scan-page-mode">PDF Page Size</label>
+          <select id="scan-page-mode">
+            <option value="a4" selected>A4 Page (Recommended)</option>
+            <option value="fit">Exact Scan Size</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="scan-target-kb">Max PDF Size Limit</label>
+          <select id="scan-target-kb">
+            <option value="0">High Quality (No Limit)</option>
+            <option value="200">Under 200 KB</option>
+            <option value="300" selected>Under 300 KB (Govt Forms)</option>
+            <option value="500">Under 500 KB</option>
+            <option value="1000">Under 1 MB</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="scan-page-list" class="file-list"></ul>
+
+      <div class="btn-row">
+        <button type="button" id="btn-scan-pdf" class="btn btn-primary" disabled>Create Scanned PDF</button>
+        <button type="button" id="btn-scan-rotate" class="btn btn-outline" disabled>↻ Rotate Page</button>
+        <button type="button" id="btn-scan-clear" class="btn btn-outline" disabled>Clear</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="preview-box">
+        <span id="scan-preview-placeholder" style="color:var(--text-muted);">Scanned page preview will appear here.</span>
+        <img id="scan-preview-img" alt="Scanned document preview" style="display:none;">
+      </div>
+
+      <div class="stats-row">
+        <span id="scan-status" class="stat-pill">Add photos or capture a document page to scan.</span>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="btn-scan-download" class="btn btn-accent" disabled>⬇ Download Scanned PDF</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+
+      <div class="info-note">
+        <strong>100% Private Scanner:</strong> Your marksheets, Aadhaar, notes, and bills are scanned directly inside your browser — zero server uploads and zero watermarks.
+      </div>
+    </div>
+  </section>
+
+  {% if tool.faqs %}
+  <section class="content-box">
+    <h2>{{ tool.spec_title }}</h2>
+    <div class="faq-list">
+      {% for q, a in tool.faqs %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/image-engine.js" defer></script>
+<script src="/static/js/pdf-engine.js" defer></script>
+<script src="/static/js/scanner-ui.js" defer></script>
+{% endblock %}

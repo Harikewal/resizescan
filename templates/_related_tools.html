@@ -1,0 +1,23 @@
+{% include "_affiliate_box.html" %}
+
+{% if related_tools %}
+<section class="section no-print" style="padding-bottom:10px;">
+  <div class="section-head">
+    <h2>More Free Tools on {{ app_name }}</h2>
+    <a href="/">View All →</a>
+  </div>
+  <div class="grid">
+    {% for rt in related_tools %}
+    <a class="card tool-card" href="/tools/{{ rt.slug }}">
+      <div class="card-top">
+        <div class="card-icon">{{ rt.icon }}</div>
+        <span class="badge {% if rt.badge_hot %}hot{% endif %}">{{ rt.badge }}</span>
+      </div>
+      <h3>{{ rt.name }}</h3>
+      <p>{{ rt.short_desc }}</p>
+      <span class="card-go">Open Tool →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

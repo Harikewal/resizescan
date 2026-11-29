@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ app_name }}",
+  "url": "{{ site_url }}/",
+  "description": "Free, privacy-first browser tools for cropping, photo KB resizing, document scanning, PDF creation, typing tests, and business tax PDFs."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my photos, signatures, and documents safe on ResizeScan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, 100%. All cropping, resizing, scanning, and PDF conversions run locally inside your browser. Your files never leave your device and GPS/EXIF metadata is stripped automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I resize photos to exact KB like 20KB, 50KB, or 300KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ResizeScan uses smart binary-search compression to hit strict portal limits such as 10-20KB signatures, 20-50KB SSC photos, 30-49KB RRB signatures, and under-300KB PDFs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the Resume, HRA Rent Receipt, and GST Invoice PDFs watermark-free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every tool on ResizeScan is free with zero forced logins and zero watermarks on your downloaded photos or PDFs."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<main>
+  <section class="hero" style="padding:36px 0 24px;">
+    <div class="container">
+      <div class="trust-pill">⚡ 100% Private • Runs in Your Browser</div>
+      <h1>Crop, Resize Photos &amp; Scan Documents to PDF</h1>
+      <p>Prepare Exam &amp; PAN photos to exact KB, scan documents cleanly, practice 35 WPM typing, and create watermark-free Resumes, HRA Rent Receipts &amp; GST Invoices.</p>
+
+      <div class="search-box">
+        <input type="search" id="tool-search" placeholder="Search tools: SSC, PAN, PDF..." aria-label="Search tools">
+      </div>
+
+      <div class="quick-tags">
+        <a class="chip" href="/tools/document-scanner">Doc Scanner</a>
+        <a class="chip" href="/tools/pan-card-resizer">PAN Card</a>
+        <a class="chip" href="/tools/ssc-photo-resizer">SSC Photo</a>
+        <a class="chip" href="/tools/typing-speed-test">Typing Test</a>
+        <a class="chip" href="/tools/invoice-generator">GST Invoice</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container">
+      <div class="section-head">
+        <h2>All Smart Tools</h2>
+        <span>Click any tool to start immediately</span>
+      </div>
+
+      <div id="category-tabs" class="preset-tabs scroll-mobile" role="tablist" aria-label="Tool categories">
+        <button type="button" class="preset-btn active" data-cat-filter="all">All ({{ tools|length }})</button>
+        {% for cat in categories %}
+        <button type="button" class="preset-btn" data-cat-filter="{{ cat }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="grid">
+        {% for t in tools %}
+        <a class="card tool-card" href="/tools/{{ t.slug }}" data-keywords="{{ t.keywords }}" data-category="{{ t.category }}">
+          <div class="card-top">
+            <div class="card-icon">{{ t.icon }}</div>
+            <span class="badge {% if t.badge_hot %}hot{% endif %}">{{ t.badge }}</span>
+          </div>
+          <h3>{{ t.name }}</h3>
+          <p>{{ t.short_desc }}</p>
+          <span class="card-cta">Open Tool →</span>
+        </a>
+        {% endfor %}
+      </div>
+
+      <p id="search-empty" style="display:none;text-align:center;color:var(--text-muted);margin-top:20px;">
+        No matching tool found. Try searching "SSC", "PDF", "PAN", "Typing", or "GST".
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Users Trust {{ app_name }}</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <strong>🔐 Zero File Storage</strong>
+          <p>Every photo, signature, and document stays inside your browser memory — nothing is uploaded or leaked.</p>
+        </div>
+        <div class="feature-box">
+          <strong>🎯 Exact KB Precision</strong>
+          <p>Smart compression hits strict limits like 10–20KB, 20–50KB, 30–49KB, and under-300KB PDFs without blur.</p>
+        </div>
+        <div class="feature-box">
+          <strong>⚡ Instant Speed, Zero Waiting</strong>
+          <p>Opens in under a second even on mobile data — no heavy loading, no signup, and installable as a web app.</p>
+        </div>
+        <div class="feature-box">
+          <strong>🆓 Always Free, No Watermarks</strong>
+          <p>Zero daily limits and zero watermarks on your exam photos, passport sheets, resumes, rent receipts, or GST invoices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="content-box" style="margin-top:0;">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Are my photos, signatures, and documents safe on {{ app_name }}?</summary>
+            <p>Yes, 100%. All cropping, resizing, scanning, and PDF conversions run locally inside your browser. Your files never leave your device, and exported JPGs strip GPS/EXIF camera metadata automatically.</p>
+          </details>
+          <details>
+            <summary>Can I resize photos to exact KB limits like 20KB, 50KB, or 300KB?</summary>
+            <p>Yes. Use our SSC, UPSC, Railway, PAN, NEET, or custom KB Compressor presets — {{ app_name }} automatically tunes JPEG compression to fit under your required KB limit.</p>
+          </details>
+          <details>
+            <summary>Does the Document Scanner clean shadows on phone-clicked pages?</summary>
+            <p>Yes! Magic Scan removes uneven paper shadows while keeping stamps and photos natural, and Crisp B&amp;W produces lightweight black-and-white text PDFs.</p>
+          </details>
+          <details>
+            <summary>Are the Resume, HRA Rent Receipt, and GST Invoice PDFs watermark-free?</summary>
+            <p>Yes. All generated PDFs print and download completely clean with zero watermarks and zero account signup.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px;">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:1.3rem;">Need a Specific Exam Preset or Custom Tool?</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.95rem;">Start scanning documents right away or send us a preset request — we add popular exam and business formats fast.</p>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <a href="/tools/document-scanner" class="btn btn-primary">Open Doc Scanner</a>
+          <a href="/contact" class="btn btn-outline">Request a Tool</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

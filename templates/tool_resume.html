@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel no-print">
+      <div class="form-grid">
+        <div class="field"><label for="res-name">Full Name</label><input type="text" id="res-name" value="Aarav Sharma"></div>
+        <div class="field"><label for="res-title">Target Role / Headline</label><input type="text" id="res-title" value="Junior Data &amp; Operations Analyst"></div>
+        <div class="field"><label for="res-email">Email</label><input type="email" id="res-email" value="aarav.sharma@example.com"></div>
+        <div class="field"><label for="res-phone">Phone</label><input type="text" id="res-phone" value="+91 98765 43210"></div>
+        <div class="field full"><label for="res-location">City &amp; Links</label><input type="text" id="res-location" value="Jaipur, India • linkedin.com/in/aarav"></div>
+        <div class="field full"><label for="res-summary">Professional Summary</label><textarea id="res-summary" rows="3">Detail-oriented graduate with strong skills in Excel, SQL, reporting automation, and business documentation.</textarea></div>
+        <div class="field full"><label for="res-skills">Key Skills (comma separated)</label><input type="text" id="res-skills" value="Microsoft Excel, SQL, Power BI, Data Cleaning, Python Basics, Communication"></div>
+        <div class="field full"><label for="res-exp">Experience / Projects (1 bullet per line)</label><textarea id="res-exp" rows="4">- Built automated weekly sales tracker in Excel reducing manual reporting time by 40%.
+- Analyzed 10,000+ customer support tickets to identify top 3 recurring service issues.</textarea></div>
+        <div class="field full"><label for="res-edu">Education (1 item per line)</label><textarea id="res-edu" rows="3">- B.Com (Hons) / B.Sc, University of Rajasthan (2022 – 2025) — 78%
+- Class XII (CBSE) — 86%</textarea></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btn-print-resume" class="btn btn-accent">🖨️ Save as PDF / Print</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+    </div>
+
+    <div class="panel print-only-area" style="background:#ffffff;color:#0f172a;">
+      <div id="resume-preview"></div>
+    </div>
+  </section>
+  {% include "_tool_faq.html" %}
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/resume-maker.js" defer></script>
+{% endblock %}
