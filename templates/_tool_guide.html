@@ -1,0 +1,92 @@
+{% if tool %}
+<section class="content-box no-print" style="margin-top:24px;">
+  <h2>How to Use {{ tool.name }}</h2>
+  <div class="features-grid" style="margin-bottom:18px;">
+    {% if tool.category == 'Exam & ID' %}
+    <div class="feature-box">
+      <strong>Step 1: Select Exam Preset</strong>
+      <p>Pick your required Photo, Signature, Postcard, or Thumb preset above — dimensions and KB limits auto-fill.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 2: Upload &amp; Adjust</strong>
+      <p>Select your photo or signature. Use Auto-Crop Fill or Fit Full Image, and add Name/Date strip if required.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 3: Download Exact KB</strong>
+      <p>Click Apply &amp; Resize and download your clean JPG with EXIF/GPS metadata stripped for safe portal upload.</p>
+    </div>
+    {% elif tool.category == 'Scan & PDF' %}
+    <div class="feature-box">
+      <strong>Step 1: Add Pages or Capture</strong>
+      <p>Upload marksheets/IDs or capture live using your mobile camera or webcam directly in the browser.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 2: Crop &amp; Clean Shadows</strong>
+      <p>Use Crop / Straighten to align edges and pick Magic Scan or Crisp B&amp;W to turn dark paper bright white.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 3: Export Under Target KB</strong>
+      <p>Choose A4 Page and your portal's max PDF limit (such as Under 300 KB), then download your watermark-free PDF.</p>
+    </div>
+    {% elif tool.category == 'Photo & Print' %}
+    <div class="feature-box">
+      <strong>Step 1: Upload Your Photo</strong>
+      <p>Choose a JPG, PNG, or WebP image from your phone or computer — everything processes locally in memory.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 2: Set Size or Format</strong>
+      <p>Select target KB, dimensions, A4 sheet count, or output format (JPG / PNG / WebP) as needed.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 3: Save Clean Output</strong>
+      <p>Preview the result and download your print-ready sheet or compressed image with zero watermarks.</p>
+    </div>
+    {% elif tool.category == 'Business & Tax' %}
+    <div class="feature-box">
+      <strong>Step 1: Enter Details</strong>
+      <p>Fill in names, amounts, dates, and tax/PAN fields on the left — the live preview updates automatically.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 2: Verify Calculations</strong>
+      <p>Double-check GST rates (CGST/SGST/IGST) or annual rent &amp; Landlord PAN details in the preview.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 3: Save Clean PDF</strong>
+      <p>Click Save as PDF / Print and choose "Save as PDF" in your browser print dialog for a crisp A4 document.</p>
+    </div>
+    {% else %}
+    <div class="feature-box">
+      <strong>Step 1: Enter Your Inputs</strong>
+      <p>Fill in your dates, details, or start typing directly — no login or account registration is required.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 2: Review Live Output</strong>
+      <p>Check your instant calculation, live WPM accuracy stats, or formatted resume preview in real time.</p>
+    </div>
+    <div class="feature-box">
+      <strong>Step 3: Save or Practice Again</strong>
+      <p>Export a clean PDF or reset anytime — your personal details never leave your browser.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <h3 style="margin:14px 0 10px;font-size:1.05rem;">Common Errors &amp; Quick Solutions</h3>
+  <ul class="bullet-list" style="margin-bottom:0;">
+    {% if tool.category == 'Exam & ID' %}
+    <li><strong>"File size too large or too small" on portal:</strong> Use the <em>Target Max Size (KB)</em> and <em>Min Size (KB)</em> boxes to lock the exact KB range required by your notification.</li>
+    <li><strong>"Invalid file format / PNG not allowed":</strong> Many portals reject PNG or WebP screenshots — this tool automatically exports a clean standard <code>.jpg</code> file.</li>
+    <li><strong>"Face cropped or blurred":</strong> Switch Fit Mode between <em>Auto-Crop Fill</em> and <em>Fit Full Image</em>, and always start from a well-lit photo.</li>
+    {% elif tool.category == 'Scan & PDF' %}
+    <li><strong>"PDF exceeds 300 KB / 500 KB limit":</strong> Select <em>Under 300 KB</em> (or <em>Under 200 KB</em>) in Max PDF Size Limit before clicking Create PDF.</li>
+    <li><strong>"Dark or shadowed pages":</strong> Switch to <em>Magic Scan</em> and increase the Shadow Clean / Whiteness slider for crisp readable text.</li>
+    <li><strong>"Tilted phone photo":</strong> Click <em>Crop / Straighten</em> in Document Scanner to drag the 4 corners and flatten the page before exporting.</li>
+    {% elif tool.category == 'Business & Tax' %}
+    <li><strong>"HRA PAN / Stamp missing":</strong> Include Landlord PAN when annual rent exceeds ₹1,00,000, and check with your HR/CA for cash revenue stamp rules.</li>
+    <li><strong>"Header/URL showing on printed PDF":</strong> In your browser Print dialog, uncheck <em>Headers and footers</em> so only the clean document prints.</li>
+    {% else %}
+    <li><strong>"Output looks slightly clipped on print":</strong> In the browser Print dialog, set Margins to <em>Default</em> or <em>Minimum</em> and Scale to <em>100%</em>.</li>
+    <li><strong>"Unsure about official cutoff or limits":</strong> Always cross-check final dates, dimensions, or rules against your latest official notification.</li>
+    {% endif %}
+  </ul>
+</section>
+{% endif %}
