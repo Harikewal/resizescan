@@ -107,6 +107,11 @@ async def terms_page(request: Request):
     return templates.TemplateResponse("terms.html", base_ctx(request, active_nav="terms"))
 
 
+@app.get("/trust-center", response_class=HTMLResponse)
+async def trust_center_page(request: Request):
+    return templates.TemplateResponse("trust_center.html", base_ctx(request, active_nav="trust"))
+
+
 ALLOWED_CONTACT_TOPICS = {
     "Exam Preset Request",
     "Bug Report",
@@ -197,6 +202,7 @@ async def sitemap_xml():
             for t in TOOLS
         ],
         (f"{base}/about", "0.5"),
+        (f"{base}/trust-center", "0.6"),
         (f"{base}/privacy-policy", "0.5"),
         (f"{base}/disclaimer", "0.5"),
         (f"{base}/terms", "0.4"),

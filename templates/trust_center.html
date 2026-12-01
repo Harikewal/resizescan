@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Trust Center — Security, Privacy &amp; Preset Verification | {{ app_name }}{% endblock %}
+{% block description %}Explore {{ app_name }}'s Trust Center: zero-upload browser processing architecture, strict CSP security headers, preset verification policy, and bug reporting.{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>Trust Center</span></div>
+
+  <section class="hero" style="padding:26px 0 22px;">
+    <div class="trust-pill">🛡️ Transparency &amp; Security Overview • Updated Dec 2026</div>
+    <h1>{{ app_name }} Trust Center</h1>
+    <p>How we protect your documents with 100% in-browser processing, strict security headers, transparent preset verification, and zero file storage.</p>
+  </section>
+
+  <div class="content-box" style="margin-top:0;">
+    <h2>1. Privacy Architecture (Zero Server Uploads)</h2>
+    <p>Every image, signature, document scan, PDF, age check, typing test, resume, HRA receipt, and GST invoice is processed strictly inside your browser's local memory.</p>
+    <ul>
+      <li><strong>No File Transmission:</strong> Photos and documents are never uploaded to backend servers or cloud buckets.</li>
+      <li><strong>EXIF &amp; GPS Stripping:</strong> Exported JPGs remove camera GPS coordinates and EXIF metadata automatically.</li>
+      <li><strong>Verify Yourself:</strong> Open Chrome/Edge DevTools (<code>F12</code> → <strong>Network</strong> tab) while using any tool to confirm zero file-upload requests leave your device.</li>
+    </ul>
+
+    <h2>2. Security Practices &amp; Browser Hardening</h2>
+    <ul>
+      <li><strong>Strict Content-Security-Policy (CSP):</strong> Enforces <code>script-src 'self'</code> (plus cookie-free Cloudflare Web Analytics) and blocks untrusted inline scripts or frames (<code>frame-ancestors 'none'</code>).</li>
+      <li><strong>Transport Encryption:</strong> All traffic is served over HTTPS with HSTS enabled in production and Full (Strict) TLS via Cloudflare.</li>
+      <li><strong>Abuse Protection:</strong> Contact form submissions are protected by same-origin validation and in-memory IP rate limiting.</li>
+    </ul>
+
+    <h2>3. Exam Preset Verification Methodology</h2>
+    <p>Official exam and portal rules (such as SSC, UPSC, RRB, IBPS, NSDL/UTIITSL PAN, and NTA NEET/JEE) are periodically revised by their respective authorities.</p>
+    <ul>
+      <li><strong>Verification Cycle:</strong> Core exam presets were last reviewed and verified in <strong>November 2026</strong> against standard portal specifications.</li>
+      <li><strong>Your Final Check:</strong> Always cross-check exact pixel dimensions, DPI, name/date strip rules, and KB limits against your latest official exam notification before uploading.</li>
+      <li><strong>No Government Affiliation:</strong> {{ app_name }} is an independent utility portal and is not affiliated with any government board or agency.</li>
+    </ul>
+
+    <h2>4. Last Update &amp; Changelog</h2>
+    <ul>
+      <li><strong>Platform &amp; Presets Reviewed:</strong> November–December 2026</li>
+      <li><strong>Latest Security &amp; Feature Updates:</strong> Added 4-Corner Perspective Crop in Document Scanner, EXIF/GPS stripping across converters, and cookie-free Cloudflare Web Analytics.</li>
+    </ul>
+
+    <h2>5. Report a Bug or Outdated Preset</h2>
+    <p>Spotted an outdated exam dimension, KB issue, or security concern? Please report it directly so we can update it promptly.</p>
+    <div class="btn-row">
+      <a href="/contact" class="btn btn-primary">Report Issue / Preset Update</a>
+      <a href="/privacy-policy" class="btn btn-outline">Privacy Policy</a>
+      <a href="/disclaimer" class="btn btn-outline">Disclaimer</a>
+    </div>
+  </div>
+</main>
+{% endblock %}
