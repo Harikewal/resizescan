@@ -55,7 +55,7 @@
   }
 
   if (customInput) {
-    customInput.addEventListener('input', () => {
+    const onCustomChange = () => {
       amountBtns.forEach((b) => b.classList.remove('active'));
       const val = customInput.value.trim();
       if (!val) {
@@ -63,6 +63,10 @@
         if (anyBtn) anyBtn.classList.add('active');
       }
       applyAmount(val);
+    };
+    customInput.addEventListener('input', onCustomChange);
+    customInput.addEventListener('focus', () => {
+      if (customInput.value.trim()) onCustomChange();
     });
   }
 
