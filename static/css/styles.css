@@ -970,3 +970,58 @@ main {
   color: var(--text);
   font-weight: 700;
 }
+
+/* Polite Post-Download Support Nudge */
+.support-nudge {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 95;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  font-size: 0.88rem;
+}
+
+.support-nudge.show {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.support-nudge-cta {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.support-nudge-cta:hover {
+  opacity: 0.92;
+}
+
+.support-nudge-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+@media print {
+  .support-nudge {
+    display: none !important;
+  }
+}

@@ -1,8 +1,8 @@
-const CACHE_NAME = 'resizescan-v20';
+const CACHE_NAME = 'resizescan-v21';
 const ASSETS = [
   '/',
-  '/static/css/styles.css?v=7',
-  '/static/js/site.js',
+  '/static/css/styles.css?v=8',
+  '/static/js/site.js?v=2',
   '/static/js/image-engine.js',
   '/static/js/pdf-engine.js',
   '/static/js/perspective-crop.js',

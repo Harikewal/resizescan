@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png?v=1">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2563eb">
-  <link rel="stylesheet" href="/static/css/styles.css?v=7">
+  <link rel="stylesheet" href="/static/css/styles.css?v=8">
   {% block head_extra %}{% endblock %}
 </head>
 <body data-tool="{% block data_tool %}{% endblock %}">
@@ -42,6 +42,7 @@
         <a href="/tools/image-to-pdf" {% if active_nav == 'image-to-pdf' %}aria-current="page"{% endif %}>Image to PDF</a>
         <a href="/tools/passport-photo-sheet" {% if active_nav == 'passport-photo-sheet' %}aria-current="page"{% endif %}>A4 Photo Sheet</a>
         <a href="/tools/typing-speed-test" {% if active_nav == 'typing-speed-test' %}aria-current="page"{% endif %}>Typing Test</a>
+        <a href="/pricing" {% if active_nav == 'pricing' %}aria-current="page"{% endif %}>Plans &amp; Support</a>
         <a href="/about" {% if active_nav == 'about' %}aria-current="page"{% endif %}>About</a>
       </nav>
       <div class="nav-actions">
@@ -91,7 +92,7 @@
     </div>
   </footer>
 
-  <script src="/static/js/site.js" defer></script>
+  <script src="/static/js/site.js?v=2" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

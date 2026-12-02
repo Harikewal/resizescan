@@ -109,6 +109,60 @@
     });
   });
 
+  // Polite post-download / post-print support nudge (zero-annoyance, session-dismissible)
+  window.showSupportNudge = function () {
+    if (window.location.pathname === '/pricing') return;
+    try {
+      if (sessionStorage.getItem('rs_support_dismissed') === '1') return;
+    } catch (e) {}
+
+    let nudge = document.getElementById('rs-support-nudge');
+    if (!nudge) {
+      nudge = document.createElement('div');
+      nudge.id = 'rs-support-nudge';
+      nudge.className = 'support-nudge no-print';
+      nudge.setAttribute('role', 'status');
+
+      const msg = document.createElement('span');
+      msg.textContent = '✅ Saved! Found this tool useful?';
+
+      const cta = document.createElement('a');
+      cta.href = '/pricing';
+      cta.className = 'support-nudge-cta';
+      cta.textContent = '☕ Support (₹29)';
+
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'support-nudge-close';
+      close.setAttribute('aria-label', 'Dismiss support message');
+      close.textContent = '✕';
+      close.addEventListener('click', () => {
+        nudge.classList.remove('show');
+        try {
+          sessionStorage.setItem('rs_support_dismissed', '1');
+        } catch (e) {}
+      });
+
+      nudge.appendChild(msg);
+      nudge.appendChild(cta);
+      nudge.appendChild(close);
+      document.body.appendChild(nudge);
+    }
+
+    nudge.classList.add('show');
+  };
+
+  document.addEventListener('click', (e) => {
+    const dl = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if (dl) {
+      setTimeout(window.showSupportNudge, 700);
+    }
+  });
+
+  window.addEventListener('afterprint', () => {
+    setTimeout(window.showSupportNudge, 500);
+  });
+
   // Register Service Worker for offline + PWA support
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
