@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     # Future Payment, AI & Affiliate keys (keep in .env, never hardcode)
     RAZORPAY_KEY_ID: str = ""
     RAZORPAY_KEY_SECRET: str = ""
+    UPI_ID: str = "harikewal.kushwaha@okicici"
+    UPI_NAME: str = "ResizeScan"
     GEMINI_API_KEY: str = ""
     AMAZON_PARTNER_TAG: str = ""
 

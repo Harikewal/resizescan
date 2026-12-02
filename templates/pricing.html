@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Plans &amp; Support {{ app_name }} — Free, Pro &amp; Cyber Cafe{% endblock %}
+{% block description %}Explore {{ app_name }} plans: 100% Free tools for students, upcoming Pro &amp; Cyber Cafe workflow plans, and voluntary UPI support.{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>Plans &amp; Support</span></div>
+
+  <section class="hero" style="padding:26px 0 20px;">
+    <div class="trust-pill">💚 All 16 Core Tools Are 100% Free Today</div>
+    <h1>Simple, Honest Plans &amp; Voluntary Support</h1>
+    <p>Every tool on {{ app_name }} is completely free for students and individuals. Pro &amp; Cyber Cafe bulk workflows are planned for power users.</p>
+  </section>
+
+  <section class="features-grid" style="margin-bottom:26px;align-items:stretch;">
+    <div class="feature-box" style="display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--primary);">
+      <div>
+        <span class="badge" style="margin-bottom:10px;display:inline-block;">Active Now</span>
+        <h2 style="margin:4px 0 6px;font-size:1.35rem;">Free</h2>
+        <div style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">₹0 <span style="font-size:0.9rem;font-weight:500;color:var(--text-muted);">/ forever</span></div>
+        <ul class="bullet-list" style="margin-bottom:18px;">
+          <li>All 16 browser-based tools</li>
+          <li>Single file photo &amp; PDF processing</li>
+          <li>Document Scanner with 4-corner crop</li>
+          <li>Zero watermarks &amp; zero signup</li>
+        </ul>
+      </div>
+      <a href="/" class="btn btn-primary" style="text-align:center;">Use Free Tools Now</a>
+    </div>
+
+    <div class="feature-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <span class="badge" style="margin-bottom:10px;display:inline-block;">Planned • Early Access</span>
+        <h2 style="margin:4px 0 6px;font-size:1.35rem;">Pro</h2>
+        <div style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">₹99 <span style="font-size:0.9rem;font-weight:500;color:var(--text-muted);">/ month (proposed)</span></div>
+        <ul class="bullet-list" style="margin-bottom:18px;">
+          <li>Bulk photo &amp; signature resizing</li>
+          <li>Saved custom exam presets</li>
+          <li>Batch ZIP downloads</li>
+          <li>Extra resume &amp; PDF templates</li>
+        </ul>
+      </div>
+      <a href="/contact" class="btn btn-outline" style="text-align:center;">Join Pro Waitlist</a>
+    </div>
+
+    <div class="feature-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <span class="badge" style="margin-bottom:10px;display:inline-block;">Planned • For Shops</span>
+        <h2 style="margin:4px 0 6px;font-size:1.35rem;">Cyber Cafe</h2>
+        <div style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">₹299 <span style="font-size:0.9rem;font-weight:500;color:var(--text-muted);">/ month (proposed)</span></div>
+        <ul class="bullet-list" style="margin-bottom:18px;">
+          <li>High-speed multi-file workflow</li>
+          <li>Reusable shop &amp; exam presets</li>
+          <li>Print-ready A4 sheets &amp; invoice tools</li>
+          <li>Priority preset request support</li>
+        </ul>
+      </div>
+      <a href="/contact" class="btn btn-outline" style="text-align:center;">Request Cyber Cafe Access</a>
+    </div>
+  </section>
+
+  <section class="content-box" style="margin-top:0;">
+    <h2>☕ Support {{ app_name }} via UPI (Voluntary)</h2>
+    <p>{{ app_name }} runs without forced logins or paywalls. If our free tools saved your time or helped with an exam form, you can voluntarily support server &amp; domain costs via UPI:</p>
+
+    {% if upi_id %}
+    <div style="margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
+      <div style="flex:0 0 auto;text-align:center;">
+        <img src="/static/icons/upi-qr.png?v=1" alt="Scan UPI QR code to support {{ app_name }}" width="190" height="190" style="width:190px;height:auto;border-radius:10px;border:1px solid var(--border);display:block;">
+      </div>
+
+      <div style="flex:1 1 260px;min-width:0;">
+        <div style="margin-bottom:12px;">
+          <strong>UPI ID:</strong>
+          <code id="upi-id-value" style="font-size:1rem;padding:4px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);word-break:break-all;">{{ upi_id }}</code>
+          <button type="button" id="btn-copy-upi" class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;margin-left:6px;">Copy UPI ID</button>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:8px;">Choose an optional amount:</span>
+          <div class="preset-tabs">
+            <button type="button" class="preset-btn active" data-upi-amount="">Any Amount</button>
+            <button type="button" class="preset-btn" data-upi-amount="29">₹29</button>
+            <button type="button" class="preset-btn" data-upi-amount="49">₹49</button>
+            <button type="button" class="preset-btn" data-upi-amount="99">₹99</button>
+            <button type="button" class="preset-btn" data-upi-amount="299">₹299</button>
+          </div>
+        </div>
+
+        {% set base_upi = "upi://pay?pa=" ~ upi_id ~ "&pn=" ~ (upi_name | urlencode) ~ "&cu=INR" %}
+        <div class="btn-row">
+          <a id="upi-pay-link" href="{{ base_upi }}" data-base-upi="{{ base_upi }}" class="btn btn-accent">📲 Pay via UPI App (GPay / PhonePe / Paytm)</a>
+        </div>
+        <p style="margin:10px 0 0;font-size:0.84rem;color:var(--text-muted);">
+          Scan the QR code or copy the UPI ID to pay from any UPI app. Voluntary contributions are non-refundable and help keep {{ app_name }} free.
+        </p>
+      </div>
+    </div>
+    {% else %}
+    <div class="info-note">
+      <strong>UPI Support Coming Soon:</strong> Set <code>UPI_ID</code> in your <code>.env</code> or Render Environment Variables (e.g. <code>yourbusiness@ybl</code>) to enable instant UPI Pay &amp; Copy buttons here.
+    </div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/pricing.js" defer></script>
+{% endblock %}
