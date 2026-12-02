@@ -67,7 +67,8 @@
     <div style="margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
       <div style="flex:0 0 auto;text-align:center;">
         <div style="padding:10px;background:#ffffff;border-radius:12px;border:1px solid var(--border);display:inline-block;">
-          <img src="/static/icons/upi-qr.png?v=2" alt="Scan UPI QR code to support {{ app_name }}" width="185" height="185" style="width:185px;height:auto;display:block;border-radius:6px;">
+          <img id="upi-qr-img" src="/static/icons/upi-qr.png?v=2" alt="Scan UPI QR code to support {{ app_name }}" width="190" height="190" style="width:190px;height:auto;display:block;border-radius:6px;">
+          <canvas id="upi-qr-canvas" style="width:190px;height:190px;display:none;border-radius:6px;"></canvas>
         </div>
         <div id="upi-selected-badge" style="margin-top:8px;font-size:0.84rem;font-weight:700;color:var(--primary);">Selected: Any Amount</div>
       </div>
@@ -110,5 +111,6 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="/static/js/qr-gen.js" defer></script>
 <script src="/static/js/pricing.js" defer></script>
 {% endblock %}

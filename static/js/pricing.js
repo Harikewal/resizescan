@@ -7,16 +7,17 @@
   const amountBtns = document.querySelectorAll('[data-upi-amount]');
   const customInput = document.getElementById('upi-custom-amount');
   const selectedBadge = document.getElementById('upi-selected-badge');
+  const qrImg = document.getElementById('upi-qr-img');
+  const qrCanvas = document.getElementById('upi-qr-canvas');
 
   function applyAmount(rawAmt) {
     const num = Number(rawAmt);
     const validAmt = Number.isFinite(num) && num >= 1 ? Math.round(num) : 0;
+    const baseHref = payLink ? (payLink.dataset.baseUpi || '') : '';
+    const fullUri = baseHref ? (validAmt ? `${baseHref}&am=${validAmt}` : baseHref) : '';
 
     if (payLink) {
-      const baseHref = payLink.dataset.baseUpi || '';
-      if (baseHref) {
-        payLink.href = validAmt ? `${baseHref}&am=${validAmt}` : baseHref;
-      }
+      if (fullUri) payLink.href = fullUri;
       payLink.textContent = validAmt
         ? `📲 Pay ₹${validAmt} via UPI App (GPay / PhonePe / Paytm)`
         : '📲 Pay via UPI App (GPay / PhonePe / Paytm)';
@@ -24,8 +25,21 @@
 
     if (selectedBadge) {
       selectedBadge.textContent = validAmt
-        ? `Selected: ₹${validAmt}`
+        ? `Selected: ₹${validAmt} (Auto-filled on scan)`
         : 'Selected: Any Amount';
+    }
+
+    if (qrImg && qrCanvas && window.FormReadyQr && fullUri && validAmt) {
+      const ok = window.FormReadyQr.renderToCanvas(qrCanvas, fullUri, 220);
+      if (ok) {
+        qrImg.style.display = 'none';
+        qrCanvas.style.display = 'block';
+        return;
+      }
+    }
+    if (qrImg && qrCanvas) {
+      qrCanvas.style.display = 'none';
+      qrImg.style.display = 'block';
     }
   }
 
