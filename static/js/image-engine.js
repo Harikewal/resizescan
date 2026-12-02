@@ -56,9 +56,11 @@
    * optional white background, signature enhancement, and optional Name + DOP strip.
    */
   ImageEngine.renderToCanvas = function (img, options = {}) {
+    const imgW = img.naturalWidth || img.width;
+    const imgH = img.naturalHeight || img.height;
     const {
-      width = img.naturalWidth,
-      height = img.naturalHeight,
+      width = imgW,
+      height = imgH,
       fit = 'cover', // 'cover' | 'contain' | 'stretch'
       background = '#ffffff',
       rotation = 0, // 0, 90, 180, 270
@@ -78,8 +80,8 @@
     let sourceCanvas = document.createElement('canvas');
     const rot = ((rotation % 360) + 360) % 360;
     const swapDims = rot === 90 || rot === 270;
-    sourceCanvas.width = swapDims ? img.naturalHeight : img.naturalWidth;
-    sourceCanvas.height = swapDims ? img.naturalWidth : img.naturalHeight;
+    sourceCanvas.width = swapDims ? imgH : imgW;
+    sourceCanvas.height = swapDims ? imgW : imgH;
 
     const sCtx = sourceCanvas.getContext('2d');
     sCtx.fillStyle = background;
@@ -87,7 +89,7 @@
     sCtx.save();
     sCtx.translate(sourceCanvas.width / 2, sourceCanvas.height / 2);
     sCtx.rotate((rot * Math.PI) / 180);
-    sCtx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+    sCtx.drawImage(img, -imgW / 2, -imgH / 2);
     sCtx.restore();
 
     // Optional signature enhancement (clean paper background + crisp dark ink)

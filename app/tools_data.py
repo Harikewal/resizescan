@@ -427,6 +427,28 @@ TOOLS = [
             ("Does ResizeScan put any watermark on invoices?", "Never. Your business invoices and quotations export cleanly with zero watermarks and zero signup."),
         ],
     },
+    {
+        "slug": "photo-signature-joiner",
+        "category": "Exam & ID",
+        "tool_key": "joiner",
+        "template": "tool_joiner.html",
+        "icon": "🪪",
+        "badge": "2-in-1 Merge",
+        "badge_hot": True,
+        "name": "Photo & Signature Joiner (1 JPG)",
+        "short_desc": "Merge passport photo and signature into one clean JPG (vertical or side-by-side) with exact KB limit for State PSC & exam forms.",
+        "seo_title": "Photo and Signature Joiner Online (Merge in 1 JPG)",
+        "seo_desc": "Merge your passport photo and signature into a single JPG online for free with exact KB compression (20KB, 50KB, 100KB) for exam forms.",
+        "keywords": "photo and signature joiner online merge photo signature in one jpg state psc exam form 50kb",
+        "header_title": "Photo & Signature Joiner (Merge into 1 JPG)",
+        "header_desc": "Combine your photograph and signature into a single clean JPG — stacked vertically or side-by-side — with exact target KB compression.",
+        "spec_title": "Photo & Signature Joiner FAQs",
+        "faqs": [
+            ("How do I merge my photo and signature into one JPG?", "Upload your passport photo and signature above, choose Vertical (Photo Top + Sign Bottom) or Side-by-Side layout, set your target KB limit (like 50 KB), and download the merged JPG."),
+            ("Can I clean dark paper shadows on my signature before merging?", "Yes! Keep 'Clean Signature Background' checked and the tool automatically brightens the signature paper to crisp white while keeping ink dark."),
+            ("Are my photo and signature uploaded to any server?", "No. Everything runs 100% locally inside your browser using HTML5 Canvas, and exported JPGs strip GPS/EXIF metadata automatically."),
+        ],
+    },
 ]
 
 TOOLS_BY_SLUG = {t["slug"]: t for t in TOOLS}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block data_tool %}{{ tool.tool_key }}{% endblock %}
+
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+    <p style="margin-top:8px;font-size:0.88rem;color:var(--text-muted);">Presets verified <strong>Nov 2026</strong> • Always cross-check dimensions &amp; KB rules with the latest official notification (<a href="/disclaimer">Disclaimer</a>).</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="preset-tabs" id="join-presets">
+        <button type="button" class="preset-btn active" data-layout="vertical" data-w="240" data-h="320" data-maxkb="50">Vertical (240×320 • ≤50KB)</button>
+        <button type="button" class="preset-btn" data-layout="vertical" data-w="200" data-h="280" data-maxkb="30">Compact (200×280 • ≤30KB)</button>
+        <button type="button" class="preset-btn" data-layout="vertical" data-w="400" data-h="520" data-maxkb="100">HD Vertical (400×520 • ≤100KB)</button>
+        <button type="button" class="preset-btn" data-layout="horizontal" data-w="440" data-h="220" data-maxkb="50">Side-by-Side (440×220)</button>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:14px;">
+        <div class="field">
+          <label for="join-photo-input">1. Upload Passport Photo</label>
+          <input type="file" id="join-photo-input" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="field">
+          <label for="join-sign-input">2. Upload Signature</label>
+          <input type="file" id="join-sign-input" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="field">
+          <label for="join-layout">Join Layout</label>
+          <select id="join-layout">
+            <option value="vertical" selected>Vertical (Photo Top + Sign Bottom)</option>
+            <option value="horizontal">Horizontal (Photo Left + Sign Right)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="join-max-kb">Target Max Size (KB)</label>
+          <input type="number" id="join-max-kb" value="50" min="10" max="1000">
+        </div>
+        <div class="field">
+          <label for="join-width">Output Width (px)</label>
+          <input type="number" id="join-width" value="240" min="80" max="2000">
+        </div>
+        <div class="field">
+          <label for="join-height">Output Height (px)</label>
+          <input type="number" id="join-height" value="320" min="80" max="2000">
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;font-size:0.88rem;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="join-clean-sign" checked> Clean Signature Paper Background
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="join-border" checked> Add Clean Hairline Border
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-join-build" class="btn btn-primary" disabled>Merge &amp; Resize</button>
+        <button type="button" id="btn-join-clear" class="btn btn-outline" disabled>Clear</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="preview-box">
+        <span id="join-preview-placeholder" style="color:var(--text-muted);">Upload both Photo and Signature to preview the merged JPG.</span>
+        <img id="join-preview-img" alt="Merged photo and signature preview" style="display:none;">
+      </div>
+
+      <div class="stats-row">
+        <span id="join-status-size" class="stat-pill">Ready Size: —</span>
+        <span id="join-status-dims" class="stat-pill">Output: —</span>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="btn-join-download" class="btn btn-accent" disabled>⬇ Download Merged JPG</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+
+      <div class="info-note">
+        <strong>100% Private &amp; Independent:</strong> Merging and KB compression happen locally inside your browser; GPS/EXIF metadata is stripped automatically.
+      </div>
+    </div>
+  </section>
+
+  {% if tool.faqs %}
+  <section class="content-box">
+    <h2>{{ tool.spec_title }}</h2>
+    <div class="faq-list">
+      {% for q, a in tool.faqs %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/image-engine.js?v=2" defer></script>
+<script src="/static/js/joiner-ui.js?v=1" defer></script>
+{% endblock %}
