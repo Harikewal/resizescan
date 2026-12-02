@@ -66,7 +66,10 @@
     {% if upi_id %}
     <div style="margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
       <div style="flex:0 0 auto;text-align:center;">
-        <img src="/static/icons/upi-qr.png?v=1" alt="Scan UPI QR code to support {{ app_name }}" width="190" height="190" style="width:190px;height:auto;border-radius:10px;border:1px solid var(--border);display:block;">
+        <div style="padding:10px;background:#ffffff;border-radius:12px;border:1px solid var(--border);display:inline-block;">
+          <img src="/static/icons/upi-qr.png?v=2" alt="Scan UPI QR code to support {{ app_name }}" width="185" height="185" style="width:185px;height:auto;display:block;border-radius:6px;">
+        </div>
+        <div id="upi-selected-badge" style="margin-top:8px;font-size:0.84rem;font-weight:700;color:var(--primary);">Selected: Any Amount</div>
       </div>
 
       <div style="flex:1 1 260px;min-width:0;">
@@ -77,13 +80,14 @@
         </div>
 
         <div style="margin-bottom:14px;">
-          <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:8px;">Choose an optional amount:</span>
-          <div class="preset-tabs">
+          <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:8px;">Choose an amount (or enter custom ₹):</span>
+          <div class="preset-tabs" style="align-items:center;">
             <button type="button" class="preset-btn active" data-upi-amount="">Any Amount</button>
             <button type="button" class="preset-btn" data-upi-amount="29">₹29</button>
             <button type="button" class="preset-btn" data-upi-amount="49">₹49</button>
             <button type="button" class="preset-btn" data-upi-amount="99">₹99</button>
             <button type="button" class="preset-btn" data-upi-amount="299">₹299</button>
+            <input type="number" id="upi-custom-amount" min="1" max="100000" step="1" placeholder="Custom ₹" aria-label="Custom UPI amount in INR" style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.88rem;">
           </div>
         </div>
 
