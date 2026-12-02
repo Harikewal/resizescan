@@ -2,110 +2,267 @@
 {% block title %}Plans &amp; Support {{ app_name }} — Free, Pro &amp; Cyber Cafe{% endblock %}
 {% block description %}Explore {{ app_name }} plans: 100% Free tools for students, upcoming Pro &amp; Cyber Cafe workflow plans, and voluntary UPI support.{% endblock %}
 
+{% block head_extra %}
+<style>
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: stretch;
+  }
+  .plan-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .plan-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+  }
+  .plan-card.plan-featured {
+    border: 2px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+  }
+  .plan-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .plan-pill.active-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .plan-price {
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 6px 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .plan-price span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .plan-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.93rem;
+  }
+  .plan-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .plan-check {
+    color: var(--accent);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .upi-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+  }
+  .upi-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .upi-qr-frame {
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    display: inline-block;
+  }
+  .upi-id-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+  .upi-apps-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .upi-app-tag {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+</style>
+{% endblock %}
+
 {% block content %}
 <main class="container">
   <div class="breadcrumb"><a href="/">Home</a> › <span>Plans &amp; Support</span></div>
 
-  <section class="hero" style="padding:26px 0 20px;">
-    <div class="trust-pill">💚 All 16 Core Tools Are 100% Free Today</div>
+  <section class="hero" style="padding:26px 0 22px;">
+    <div class="trust-pill">💚 16 Core Tools Are 100% Free • Zero Watermarks</div>
     <h1>Simple, Honest Plans &amp; Voluntary Support</h1>
-    <p>Every tool on {{ app_name }} is completely free for students and individuals. Pro &amp; Cyber Cafe bulk workflows are planned for power users.</p>
+    <p>Everything on {{ app_name }} is free for students and individuals. Pro &amp; Cyber Cafe bulk workflows are planned for high-volume shops and power users.</p>
   </section>
 
-  <section class="features-grid" style="margin-bottom:26px;align-items:stretch;">
-    <div class="feature-box" style="display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--primary);">
+  <section class="pricing-grid">
+    <div class="plan-card plan-featured">
       <div>
-        <span class="badge" style="margin-bottom:10px;display:inline-block;">Active Now</span>
-        <h2 style="margin:4px 0 6px;font-size:1.35rem;">Free</h2>
-        <div style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">₹0 <span style="font-size:0.9rem;font-weight:500;color:var(--text-muted);">/ forever</span></div>
-        <ul class="bullet-list" style="margin-bottom:18px;">
-          <li>All 16 browser-based tools</li>
-          <li>Single file photo &amp; PDF processing</li>
-          <li>Document Scanner with 4-corner crop</li>
-          <li>Zero watermarks &amp; zero signup</li>
+        <span class="plan-pill active-pill">✓ Active Now</span>
+        <h2 style="margin:0;font-size:1.35rem;">Free</h2>
+        <div class="plan-price">₹0 <span>/ forever</span></div>
+        <ul class="plan-list">
+          <li><span class="plan-check">✓</span><span>All 16 browser-based photo, PDF &amp; career tools</span></li>
+          <li><span class="plan-check">✓</span><span>Document Scanner with 4-corner perspective crop</span></li>
+          <li><span class="plan-check">✓</span><span>Exact KB compression + EXIF/GPS metadata removal</span></li>
+          <li><span class="plan-check">✓</span><span>Zero watermarks &amp; zero account signup</span></li>
         </ul>
       </div>
-      <a href="/" class="btn btn-primary" style="text-align:center;">Use Free Tools Now</a>
+      <a href="/" class="btn btn-primary" style="text-align:center;">Use Free Tools Now →</a>
     </div>
 
-    <div class="feature-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+    <div class="plan-card">
       <div>
-        <span class="badge" style="margin-bottom:10px;display:inline-block;">Planned • Early Access</span>
-        <h2 style="margin:4px 0 6px;font-size:1.35rem;">Pro</h2>
-        <div style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">₹99 <span style="font-size:0.9rem;font-weight:500;color:var(--text-muted);">/ month (proposed)</span></div>
-        <ul class="bullet-list" style="margin-bottom:18px;">
-          <li>Bulk photo &amp; signature resizing</li>
-          <li>Saved custom exam presets</li>
-          <li>Batch ZIP downloads</li>
-          <li>Extra resume &amp; PDF templates</li>
+        <span class="plan-pill">✨ Planned • Early Access</span>
+        <h2 style="margin:0;font-size:1.35rem;">Pro</h2>
+        <div class="plan-price">₹99 <span>/ month (proposed)</span></div>
+        <ul class="plan-list">
+          <li><span class="plan-check">✓</span><span>Bulk photo &amp; signature resizing in one click</span></li>
+          <li><span class="plan-check">✓</span><span>Save custom exam dimension &amp; KB presets</span></li>
+          <li><span class="plan-check">✓</span><span>Batch ZIP downloads for multiple forms</span></li>
+          <li><span class="plan-check">✓</span><span>Extra ATS resume &amp; PDF export templates</span></li>
         </ul>
       </div>
       <a href="/contact" class="btn btn-outline" style="text-align:center;">Join Pro Waitlist</a>
     </div>
 
-    <div class="feature-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+    <div class="plan-card">
       <div>
-        <span class="badge" style="margin-bottom:10px;display:inline-block;">Planned • For Shops</span>
-        <h2 style="margin:4px 0 6px;font-size:1.35rem;">Cyber Cafe</h2>
-        <div style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">₹299 <span style="font-size:0.9rem;font-weight:500;color:var(--text-muted);">/ month (proposed)</span></div>
-        <ul class="bullet-list" style="margin-bottom:18px;">
-          <li>High-speed multi-file workflow</li>
-          <li>Reusable shop &amp; exam presets</li>
-          <li>Print-ready A4 sheets &amp; invoice tools</li>
-          <li>Priority preset request support</li>
+        <span class="plan-pill">🏪 Planned • For Cyber Cafes</span>
+        <h2 style="margin:0;font-size:1.35rem;">Cyber Cafe</h2>
+        <div class="plan-price">₹299 <span>/ month (proposed)</span></div>
+        <ul class="plan-list">
+          <li><span class="plan-check">✓</span><span>High-speed multi-applicant batch workflow</span></li>
+          <li><span class="plan-check">✓</span><span>Reusable shop presets for SSC, UPSC &amp; PAN</span></li>
+          <li><span class="plan-check">✓</span><span>Print-ready A4 sheets &amp; GST invoice tools</span></li>
+          <li><span class="plan-check">✓</span><span>Priority preset request &amp; support</span></li>
         </ul>
       </div>
-      <a href="/contact" class="btn btn-outline" style="text-align:center;">Request Cyber Cafe Access</a>
+      <a href="/contact" class="btn btn-outline" style="text-align:center;">Request Shop Access</a>
     </div>
   </section>
 
-  <section class="content-box" style="margin-top:0;">
-    <h2>☕ Support {{ app_name }} via UPI (Voluntary)</h2>
-    <p>{{ app_name }} runs without forced logins or paywalls. If our free tools saved your time or helped with an exam form, you can voluntarily support server &amp; domain costs via UPI:</p>
+  <section class="upi-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <span class="plan-pill" style="margin-bottom:6px;">☕ Voluntary Contribution • 0% Platform Fee</span>
+        <h2 style="margin:0;font-size:1.45rem;">Support {{ app_name }} via UPI</h2>
+      </div>
+      <span style="font-size:0.85rem;color:var(--text-muted);">Helps cover domain &amp; server costs</span>
+    </div>
+
+    <p style="margin:10px 0 0;color:var(--text-muted);">
+      Select an amount below — the QR code and UPI pay button update automatically with your chosen amount.
+    </p>
 
     {% if upi_id %}
-    <div style="margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
+    <div class="upi-layout">
       <div style="flex:0 0 auto;text-align:center;">
-        <div style="padding:10px;background:#ffffff;border-radius:12px;border:1px solid var(--border);display:inline-block;">
-          <img id="upi-qr-img" src="/static/icons/upi-qr.png?v=2" alt="Scan UPI QR code to support {{ app_name }}" width="190" height="190" style="width:190px;height:auto;display:block;border-radius:6px;">
-          <canvas id="upi-qr-canvas" style="width:190px;height:190px;display:none;border-radius:6px;"></canvas>
+        <div class="upi-qr-frame">
+          <img id="upi-qr-img" src="/static/icons/upi-qr.png?v=2" alt="Scan UPI QR code to support {{ app_name }}" width="190" height="190" style="width:190px;height:auto;display:block;border-radius:8px;">
+          <canvas id="upi-qr-canvas" style="width:190px;height:190px;display:none;border-radius:8px;"></canvas>
         </div>
-        <div id="upi-selected-badge" style="margin-top:8px;font-size:0.84rem;font-weight:700;color:var(--primary);">Selected: Any Amount</div>
+        <div id="upi-selected-badge" style="margin-top:10px;font-size:0.85rem;font-weight:700;color:var(--primary);">Selected: Any Amount</div>
       </div>
 
-      <div style="flex:1 1 260px;min-width:0;">
-        <div style="margin-bottom:12px;">
-          <strong>UPI ID:</strong>
-          <code id="upi-id-value" style="font-size:1rem;padding:4px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);word-break:break-all;">{{ upi_id }}</code>
-          <button type="button" id="btn-copy-upi" class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;margin-left:6px;">Copy UPI ID</button>
+      <div style="flex:1 1 280px;min-width:0;">
+        <div class="upi-id-row">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--text-muted);">UPI ID:</span>
+          <code id="upi-id-value" style="font-size:0.98rem;font-weight:700;word-break:break-all;">{{ upi_id }}</code>
+          <button type="button" id="btn-copy-upi" class="btn btn-outline" style="padding:5px 11px;font-size:0.82rem;">📋 Copy</button>
         </div>
 
-        <div style="margin-bottom:14px;">
-          <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:8px;">Choose an amount (or enter custom ₹):</span>
+        <div style="margin-bottom:16px;">
+          <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:8px;">Choose an amount (or type custom ₹):</span>
           <div class="preset-tabs" style="align-items:center;">
             <button type="button" class="preset-btn active" data-upi-amount="">Any Amount</button>
-            <button type="button" class="preset-btn" data-upi-amount="29">₹29</button>
-            <button type="button" class="preset-btn" data-upi-amount="49">₹49</button>
-            <button type="button" class="preset-btn" data-upi-amount="99">₹99</button>
-            <button type="button" class="preset-btn" data-upi-amount="299">₹299</button>
+            <button type="button" class="preset-btn" data-upi-amount="29">☕ ₹29</button>
+            <button type="button" class="preset-btn" data-upi-amount="49">🥤 ₹49</button>
+            <button type="button" class="preset-btn" data-upi-amount="99">🍕 ₹99</button>
+            <button type="button" class="preset-btn" data-upi-amount="299">🚀 ₹299</button>
             <input type="number" id="upi-custom-amount" min="1" max="100000" step="1" placeholder="Custom ₹" aria-label="Custom UPI amount in INR" style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.88rem;">
           </div>
         </div>
 
         {% set base_upi = "upi://pay?pa=" ~ upi_id ~ "&pn=" ~ (upi_name | urlencode) ~ "&cu=INR" %}
         <div class="btn-row">
-          <a id="upi-pay-link" href="{{ base_upi }}" data-base-upi="{{ base_upi }}" class="btn btn-accent">📲 Pay via UPI App (GPay / PhonePe / Paytm)</a>
+          <a id="upi-pay-link" href="{{ base_upi }}" data-base-upi="{{ base_upi }}" class="btn btn-accent" style="padding:12px 20px;font-size:0.96rem;">📲 Pay via UPI App (GPay / PhonePe / Paytm)</a>
         </div>
-        <p style="margin:10px 0 0;font-size:0.84rem;color:var(--text-muted);">
-          Scan the QR code or copy the UPI ID to pay from any UPI app. Voluntary contributions are non-refundable and help keep {{ app_name }} free.
+
+        <div class="upi-apps-note">
+          <span class="upi-app-tag">GPay</span>
+          <span class="upi-app-tag">PhonePe</span>
+          <span class="upi-app-tag">Paytm</span>
+          <span class="upi-app-tag">BHIM UPI</span>
+        </div>
+
+        <p style="margin:10px 0 0;font-size:0.82rem;color:var(--text-muted);">
+          Voluntary contributions are non-refundable and help keep all 16 tools free without paywalls.
         </p>
       </div>
     </div>
     {% else %}
     <div class="info-note">
-      <strong>UPI Support Coming Soon:</strong> Set <code>UPI_ID</code> in your <code>.env</code> or Render Environment Variables (e.g. <code>yourbusiness@ybl</code>) to enable instant UPI Pay &amp; Copy buttons here.
+      <strong>UPI Support Coming Soon:</strong> Set <code>UPI_ID</code> in your <code>.env</code> or Render Environment Variables to enable instant UPI Pay &amp; QR here.
     </div>
     {% endif %}
+  </section>
+
+  <section class="content-box" style="margin-top:24px;">
+    <h2>Quick Questions</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>Are the 16 existing tools really 100% free?</summary>
+        <p>Yes. All photo resizers, Document Scanner, Image-to-PDF, Typing Test, Age Calculator, Resume Maker, HRA Receipt, and GST Invoice tools are free with zero watermarks.</p>
+      </details>
+      <details>
+        <summary>Does scanning the QR code auto-fill my selected amount?</summary>
+        <p>Yes! Whenever you select ₹29, ₹49, ₹99, ₹299, or enter a custom amount, a fresh dynamic UPI QR code is generated with that exact amount pre-filled.</p>
+      </details>
+    </div>
   </section>
 </main>
 {% endblock %}
