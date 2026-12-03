@@ -36,6 +36,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             response.headers["Strict-Transport-Security"] = (
                 "max-age=31536000; includeSubDomains"
             )
+        if request.url.path.startswith("/static/") and response.status_code == 200:
+            response.headers.setdefault("Cache-Control", "public, max-age=86400")
         return response
 
 
