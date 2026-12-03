@@ -133,7 +133,7 @@
   <div class="breadcrumb"><a href="/">Home</a> › <span>Plans &amp; Support</span></div>
 
   <section class="hero" style="padding:26px 0 22px;">
-    <div class="trust-pill">💚 16 Core Tools Are 100% Free • Zero Watermarks</div>
+    <div class="trust-pill">💚 {{ tools|length }} Core Tools Are 100% Free • Zero Watermarks</div>
     <h1>Simple, Honest Plans &amp; Voluntary Support</h1>
     <p>Everything on {{ app_name }} is free for students and individuals. Pro &amp; Cyber Cafe bulk workflows are planned for high-volume shops and power users.</p>
   </section>
@@ -145,7 +145,7 @@
         <h2 style="margin:0;font-size:1.35rem;">Free</h2>
         <div class="plan-price">₹0 <span>/ forever</span></div>
         <ul class="plan-list">
-          <li><span class="plan-check">✓</span><span>All 16 browser-based photo, PDF &amp; career tools</span></li>
+          <li><span class="plan-check">✓</span><span>All {{ tools|length }} browser-based photo, PDF &amp; career tools</span></li>
           <li><span class="plan-check">✓</span><span>Document Scanner with 4-corner perspective crop</span></li>
           <li><span class="plan-check">✓</span><span>Exact KB compression + EXIF/GPS metadata removal</span></li>
           <li><span class="plan-check">✓</span><span>Zero watermarks &amp; zero account signup</span></li>
@@ -240,7 +240,7 @@
         </div>
 
         <p style="margin:10px 0 0;font-size:0.82rem;color:var(--text-muted);">
-          Voluntary contributions are non-refundable and help keep all 16 tools free without paywalls.
+          Voluntary contributions are non-refundable and help keep all {{ tools|length }} tools free without paywalls.
         </p>
       </div>
     </div>
@@ -255,7 +255,7 @@
     <h2>Quick Questions</h2>
     <div class="faq-list">
       <details open>
-        <summary>Are the 16 existing tools really 100% free?</summary>
+        <summary>Are all {{ tools|length }} existing tools really 100% free?</summary>
         <p>Yes. All photo resizers, Document Scanner, Image-to-PDF, Typing Test, Age Calculator, Resume Maker, HRA Receipt, and GST Invoice tools are free with zero watermarks.</p>
       </details>
       <details>
