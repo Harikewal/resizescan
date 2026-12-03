@@ -85,9 +85,9 @@
       </div>
 
       <div id="category-tabs" class="preset-tabs scroll-mobile" role="tablist" aria-label="Tool categories">
-        <button type="button" class="preset-btn active" data-cat-filter="all">All ({{ tools|length }})</button>
+        <button type="button" role="tab" aria-selected="true" class="preset-btn active" data-cat-filter="all">All ({{ tools|length }})</button>
         {% for cat in categories %}
-        <button type="button" class="preset-btn" data-cat-filter="{{ cat }}">{{ cat }}</button>
+        <button type="button" role="tab" aria-selected="false" class="preset-btn" data-cat-filter="{{ cat }}">{{ cat }}</button>
         {% endfor %}
       </div>
 

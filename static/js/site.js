@@ -88,8 +88,12 @@
     if (categoryTabs) {
       categoryTabs.querySelectorAll('[data-cat-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          categoryTabs.querySelectorAll('[data-cat-filter]').forEach((b) => b.classList.remove('active'));
+          categoryTabs.querySelectorAll('[data-cat-filter]').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
           activeCat = btn.dataset.catFilter || 'all';
           applyFilters();
         });
