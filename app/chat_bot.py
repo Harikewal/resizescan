@@ -1,15 +1,55 @@
 """Lightweight rule-based Help Assistant for ResizeScan WebSocket chat."""
 
+import re
+from app.tools_data import TOOLS
+
+STOP_WORDS = {"how", "can", "i", "to", "the", "a", "an", "is", "my", "for", "in", "on", "of", "and", "do", "you", "me", "what", "why", "with"}
+
+def _search_tools_and_faqs(raw_text: str) -> dict | None:
+    words = {w for w in re.findall(r"[a-z0-9]+", raw_text.lower()) if len(w) > 1 and w not in STOP_WORDS}
+    if not words:
+        return None
+
+    best_score = 0
+    best_result = None
+
+    for tool in TOOLS:
+        slug_url = f"/tools/{tool['slug']}"
+        tool_text = f"{tool['name']} {tool['short_desc']} {tool.get('keywords', '')}".lower()
+        tool_words = set(re.findall(r"[a-z0-9]+", tool_text))
+
+        # 1. Check har FAQ (question + answer)
+        for faq_q, faq_a in tool.get("faqs", []):
+            q_words = set(re.findall(r"[a-z0-9]+", faq_q.lower()))
+            score = len(words & q_words) * 3 + len(words & tool_words)
+            if score > best_score:
+                best_score = score
+                best_result = {
+                    "reply": faq_a,
+                    "link": {"label": f"Open {tool['name']} →", "url": slug_url},
+                }
+
+        # 2. Check general tool description
+        score = len(words & tool_words) * 2
+        if score > best_score:
+            best_score = score
+            best_result = {
+                "reply": tool["short_desc"],
+                "link": {"label": f"Open {tool['name']} →", "url": slug_url},
+            }
+
+    return best_result if best_score >= 2 else None
 
 def get_bot_reply(text: str) -> dict:
     q = (text or "").strip().lower()
+    q_words = set(re.findall(r"[a-z0-9]+", q))
 
     if q in {"hi", "hello", "hey", "hii", "namaste"}:
         return {
             "reply": "Hello! 👋 Ask me about SSC, UPSC, PAN, Railway, NEET photo sizes, Document Scanner, Photo-Sign Joiner, or Privacy.",
             "link": None,
         }
-    if any(w in q for w in ("thank", "thanks", "thx", "bye", "ok", "okay", "great", "nice")):
+    if q_words & {"thank", "thanks", "thx", "bye", "ok", "okay", "great", "nice"}:
         return {
             "reply": "You're welcome! 😊 Let me know anytime you need help with photos, scans, or PDFs.",
             "link": None,
@@ -18,6 +58,11 @@ def get_bot_reply(text: str) -> dict:
         return {
             "reply": "We don't have an existing-PDF text editor yet. You can scan/crop new PDFs with Document Scanner, or request a PDF Editor tool!",
             "link": {"label": "Request PDF Editor →", "url": "/contact"},
+        }
+    if "hra" in q or "rent" in q or "landlord" in q:
+        return {
+            "reply": "Generate monthly, quarterly, or annual HRA rent receipts with Landlord PAN (mandatory if annual rent exceeds ₹1,00,000).",
+            "link": {"label": "Open HRA Rent Receipt →", "url": "/tools/rent-receipt-generator"},
         }
     if "ssc" in q:
         return {
@@ -104,6 +149,10 @@ def get_bot_reply(text: str) -> dict:
             "reply": "100% private! All 17 tools process files locally in your browser with zero server uploads and EXIF/GPS stripping.",
             "link": {"label": "Read Trust Center →", "url": "/trust-center"},
         }
+
+    matched = _search_tools_and_faqs(text or "")
+    if matched:
+        return matched
 
     return {
         "reply": "Ask me about SSC, UPSC, PAN, Railway, NEET, Doc Scanner, Photo-Sign Joiner, or Privacy!",
