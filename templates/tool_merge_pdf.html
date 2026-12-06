@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.seo_title }} — {{ app_name }}{% endblock %}
+{% block description %}{{ tool.seo_desc }}{% endblock %}
+{% block data_tool %}{{ tool.tool_key }}{% endblock %}
+
+{% block head_extra %}{% include "_tool_schema.html" %}{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="breadcrumb"><a href="/">Home</a> › <span>{{ tool.name }}</span></div>
+
+  <section class="tool-header">
+    <h1>{{ tool.header_title }}</h1>
+    <p>{{ tool.header_desc }}</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div id="merge-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PDF files to merge">
+        <input type="file" id="merge-file-input" accept="application/pdf,.pdf" multiple>
+        <strong>Click or Drag &amp; Drop 2 or More PDF Files</strong>
+        <span>Supports lossless PDF merge, page ranges (1-3, 5) &amp; rotation • Zero Server Upload</span>
+      </div>
+
+      <ul id="merge-file-list" class="file-list"></ul>
+
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field full">
+          <label for="merge-filename">Output Filename</label>
+          <input type="text" id="merge-filename" value="resizescan-merged.pdf" maxlength="80">
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;font-size:0.88rem;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="merge-strip-meta" checked> Strip Author/Software Metadata (Extra Privacy)
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-merge-build" class="btn btn-primary" disabled>Merge PDFs</button>
+        <button type="button" id="btn-merge-clear" class="btn btn-outline" disabled>Clear All</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="preview-box" style="flex-direction:column;gap:10px;text-align:center;padding:24px;">
+        <div style="font-size:2.6rem;">📑</div>
+        <strong id="merge-status">Add PDF files on the left to combine them into one PDF.</strong>
+        <span id="merge-size-badge" class="stat-pill good" style="display:none;"></span>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="btn-merge-download" class="btn btn-accent" disabled>⬇ Download Merged PDF</button>
+        <button type="button" class="btn btn-outline" data-share-tool>📲 Share Tool</button>
+      </div>
+
+      <div class="info-note">
+        <strong>100% Private &amp; Lossless:</strong> Your PDFs never leave your browser. Original text, tables, and vector quality stay crisp with zero watermarks.
+      </div>
+    </div>
+  </section>
+
+  {% include "_tool_faq.html" %}
+  {% include "_related_tools.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/vendor/pdf-lib.min.js" defer></script>
+<script src="/static/js/merge-pdf-ui.js?v=1" defer></script>
+{% endblock %}
