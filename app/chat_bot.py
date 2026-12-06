@@ -9,6 +9,16 @@ def get_bot_reply(text: str) -> dict:
             "reply": "Hello! 👋 Ask me about SSC, UPSC, PAN, Railway, NEET photo sizes, Document Scanner, Photo-Sign Joiner, or Privacy.",
             "link": None,
         }
+    if any(w in q for w in ("thank", "thanks", "thx", "bye", "ok", "okay", "great", "nice")):
+        return {
+            "reply": "You're welcome! 😊 Let me know anytime you need help with photos, scans, or PDFs.",
+            "link": None,
+        }
+    if "edit" in q and "pdf" in q:
+        return {
+            "reply": "We don't have an existing-PDF text editor yet. You can scan/crop new PDFs with Document Scanner, or request a PDF Editor tool!",
+            "link": {"label": "Request PDF Editor →", "url": "/contact"},
+        }
     if "ssc" in q:
         return {
             "reply": "SSC Photo needs 20–50 KB (3.5×4.5 cm) and Signature needs 10–20 KB (4.0×2.0 cm).",
@@ -68,6 +78,16 @@ def get_bot_reply(text: str) -> dict:
         return {
             "reply": "Generate watermark-free HRA Rent Receipts or GST Invoices locally in your browser.",
             "link": {"label": "Open GST Invoice Maker →", "url": "/tools/invoice-generator"},
+        }
+    if "age" in q or "eligib" in q:
+        return {
+            "reply": "Check exact Years, Months & Days on any exam cutoff date with category age-relaxation rules.",
+            "link": {"label": "Open Age Calculator →", "url": "/tools/exam-age-calculator"},
+        }
+    if "kb" in q or "compress" in q or "resize" in q or "size" in q:
+        return {
+            "reply": "Use Photo KB Compressor to hit exact 10KB, 20KB, 50KB, 100KB, or custom width/height limits.",
+            "link": {"label": "Open KB Compressor →", "url": "/tools/photo-kb-compressor"},
         }
     if "upi" in q or "support" in q or "plan" in q or "price" in q or "pro" in q:
         return {
