@@ -104,6 +104,11 @@ def get_bot_reply(text: str) -> dict:
             "reply": "Document Scanner supports 4-corner perspective crop, Magic Scan shadow removal, and under-300KB PDF export.",
             "link": {"label": "Open Doc Scanner →", "url": "/tools/document-scanner"},
         }
+    if "webp" in q or "exif" in q or "convert" in q:
+        return {
+            "reply": "Convert PNG or WebP screenshots to clean JPG (or WebP/PNG) while automatically stripping camera EXIF/GPS metadata.",
+            "link": {"label": "Open Format Converter →", "url": "/tools/image-format-converter"},
+        }
     if "pdf" in q:
         return {
             "reply": "Convert multiple JPG/PNG images into one clean PDF under 200KB, 300KB, or 500KB.",
