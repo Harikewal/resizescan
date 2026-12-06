@@ -18,7 +18,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "script-src 'self' https://static.cloudflareinsights.com; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' blob: data:; "
-            "connect-src 'self' https://cloudflareinsights.com; "
+            "connect-src 'self' ws: wss:  https://cloudflareinsights.com; "
             "font-src 'self'; "
             "object-src 'none'; "
             "base-uri 'self'; "

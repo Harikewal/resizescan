@@ -1,0 +1,86 @@
+"""Lightweight rule-based Help Assistant for ResizeScan WebSocket chat."""
+
+
+def get_bot_reply(text: str) -> dict:
+    q = (text or "").strip().lower()
+
+    if q in {"hi", "hello", "hey", "hii", "namaste"}:
+        return {
+            "reply": "Hello! 👋 Ask me about SSC, UPSC, PAN, Railway, NEET photo sizes, Document Scanner, Photo-Sign Joiner, or Privacy.",
+            "link": None,
+        }
+    if "ssc" in q:
+        return {
+            "reply": "SSC Photo needs 20–50 KB (3.5×4.5 cm) and Signature needs 10–20 KB (4.0×2.0 cm).",
+            "link": {"label": "Open SSC Resizer →", "url": "/tools/ssc-photo-resizer"},
+        }
+    if "upsc" in q:
+        return {
+            "reply": "UPSC OTR Photo is square (350×350 to 1000×1000 px, 20–300 KB).",
+            "link": {"label": "Open UPSC Resizer →", "url": "/tools/upsc-photo-resizer"},
+        }
+    if "pan" in q or "nsdl" in q or "uti" in q:
+        return {
+            "reply": "NSDL/UTIITSL PAN Photo is 213×213 px (2.5×3.5 cm, ≤50 KB) and Signature ≤10–60 KB.",
+            "link": {"label": "Open PAN Resizer →", "url": "/tools/pan-card-resizer"},
+        }
+    if "railway" in q or "rrb" in q or "ibps" in q or "bank" in q:
+        return {
+            "reply": "Use Railway & IBPS Resizer for Photo, Signature, Left Thumb Impression, and Handwritten Declaration presets.",
+            "link": {"label": "Open Railway/IBPS Resizer →", "url": "/tools/railway-ibps-resizer"},
+        }
+    if "neet" in q or "jee" in q or "nta" in q:
+        return {
+            "reply": "NEET/JEE supports Passport Photo (10–200 KB), 4×6 Postcard Photo (50–300 KB), Signature & Thumb.",
+            "link": {"label": "Open NEET/JEE Resizer →", "url": "/tools/neet-jee-resizer"},
+        }
+    if "join" in q or "merge" in q:
+        return {
+            "reply": "Use Photo & Signature Joiner to merge your photo and signature into one JPG (vertical or side-by-side).",
+            "link": {"label": "Open Photo-Sign Joiner →", "url": "/tools/photo-signature-joiner"},
+        }
+    if "scan" in q or "crop" in q:
+        return {
+            "reply": "Document Scanner supports 4-corner perspective crop, Magic Scan shadow removal, and under-300KB PDF export.",
+            "link": {"label": "Open Doc Scanner →", "url": "/tools/document-scanner"},
+        }
+    if "pdf" in q:
+        return {
+            "reply": "Convert multiple JPG/PNG images into one clean PDF under 200KB, 300KB, or 500KB.",
+            "link": {"label": "Open Image to PDF →", "url": "/tools/image-to-pdf"},
+        }
+    if "a4" in q or "passport" in q or "sheet" in q:
+        return {
+            "reply": "Create a 300-DPI printable A4 sheet with 6, 8, 12, or 24 passport photos and cut lines.",
+            "link": {"label": "Open A4 Photo Sheet →", "url": "/tools/passport-photo-sheet"},
+        }
+    if "resume" in q or "cv" in q:
+        return {
+            "reply": "Build a clean, watermark-free 1-page ATS resume and save directly as PDF.",
+            "link": {"label": "Open ATS Resume Maker →", "url": "/tools/resume-maker"},
+        }
+    if "typing" in q or "wpm" in q:
+        return {
+            "reply": "Practice 35 WPM SSC CHSL, CGL DEST, and RRB NTPC typing tests with live accuracy stats.",
+            "link": {"label": "Open Typing Test →", "url": "/tools/typing-speed-test"},
+        }
+    if "hra" in q or "rent" in q or "gst" in q or "invoice" in q:
+        return {
+            "reply": "Generate watermark-free HRA Rent Receipts or GST Invoices locally in your browser.",
+            "link": {"label": "Open GST Invoice Maker →", "url": "/tools/invoice-generator"},
+        }
+    if "upi" in q or "support" in q or "plan" in q or "price" in q or "pro" in q:
+        return {
+            "reply": "All 17 tools are 100% free! You can check upcoming Pro/Cyber Cafe plans or support via UPI.",
+            "link": {"label": "View Plans & Support →", "url": "/pricing"},
+        }
+    if "safe" in q or "privacy" in q or "upload" in q:
+        return {
+            "reply": "100% private! All 17 tools process files locally in your browser with zero server uploads and EXIF/GPS stripping.",
+            "link": {"label": "Read Trust Center →", "url": "/trust-center"},
+        }
+
+    return {
+        "reply": "Ask me about SSC, UPSC, PAN, Railway, NEET, Doc Scanner, Photo-Sign Joiner, or Privacy!",
+        "link": {"label": "Contact Support →", "url": "/contact"},
+    }

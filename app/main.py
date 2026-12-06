@@ -2,11 +2,13 @@
 
 import re
 from contextlib import asynccontextmanager
-from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi import Depends, FastAPI, Form, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+
+from app.chat_bot import get_bot_reply
 
 from app.affiliates import get_affiliates_for_tool
 from app.config import BASE_DIR, settings
@@ -270,3 +272,32 @@ async def server_error_handler(request: Request, _exc: Exception):
         base_ctx(request, active_nav=""),
         status_code=500,
     )
+
+@app.websocket("/ws/chat")
+async def websocket_chat(websocket: WebSocket):
+    await websocket.accept()
+    await websocket.send_json({
+        "reply": "Hi! 👋 Ask me about exam photo KB sizes, Document Scanner, or Privacy.",
+        "link": None,
+    })
+    msg_count = 0
+    try:
+        while True:
+            try:
+                data = await websocket.receive_json()
+            except (ValueError, TypeError):
+                await websocket.send_json({"reply": "Please send a valid text question.", "link": None})
+                continue
+            if not isinstance(data, dict):
+                continue
+            msg_count += 1
+            if msg_count > 40:
+                await websocket.send_json({"reply": "Session message limit reached. Reopen chat to continue.", "link": None})
+                await websocket.close(code=1008)
+                break
+            user_msg = str(data.get("message", "")).strip()[:300]
+            if not user_msg:
+                continue
+            await websocket.send_json(get_bot_reply(user_msg))
+    except WebSocketDisconnect:
+        pass
