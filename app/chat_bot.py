@@ -49,6 +49,11 @@ def get_bot_reply(text: str) -> dict:
             "reply": "Use Photo & Signature Joiner to merge your photo and signature into one JPG (vertical or side-by-side).",
             "link": {"label": "Open Photo-Sign Joiner →", "url": "/tools/photo-signature-joiner"},
         }
+    if "qr" in q:
+        return {
+            "reply": "For UPI payments, scan the dynamic QR on our Plans & Support page using GPay/PhonePe. (We don't have a general QR decoder tool yet!)",
+            "link": {"label": "View Plans & UPI QR →", "url": "/pricing"},
+        }
     if "scan" in q or "crop" in q:
         return {
             "reply": "Document Scanner supports 4-corner perspective crop, Magic Scan shadow removal, and under-300KB PDF export.",
