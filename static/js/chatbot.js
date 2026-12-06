@@ -19,14 +19,38 @@
 
   const header = document.createElement('div');
   header.className = 'rs-chat-head';
+
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'rs-chat-title-wrap';
+  const avatar = document.createElement('span');
+  avatar.className = 'rs-chat-avatar';
+  avatar.textContent = '✨';
+  const titleText = document.createElement('div');
   const titleEl = document.createElement('strong');
-  titleEl.textContent = 'ResizeScan Help';
+  titleEl.textContent = 'ResizeScan Assistant';
+  const statusEl = document.createElement('span');
+  statusEl.className = 'rs-chat-status';
+  statusEl.textContent = '● Online • Instant Help';
+  titleText.append(titleEl, statusEl);
+  titleWrap.append(avatar, titleText);
+
+  const headActions = document.createElement('div');
+  headActions.className = 'rs-chat-head-actions';
+  const resetBtn = document.createElement('button');
+  resetBtn.type = 'button';
+  resetBtn.className = 'rs-chat-icon-btn';
+  resetBtn.setAttribute('aria-label', 'Clear chat');
+  resetBtn.title = 'Clear chat';
+  resetBtn.textContent = '↺';
+
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
-  closeBtn.className = 'rs-chat-close';
+  closeBtn.className = 'rs-chat-icon-btn';
   closeBtn.setAttribute('aria-label', 'Close help chat');
   closeBtn.textContent = '✕';
-  header.append(titleEl, closeBtn);
+  headActions.append(resetBtn, closeBtn);
+
+  header.append(titleWrap, headActions);
 
   const quickBar = document.createElement('div');
   quickBar.className = 'rs-chat-chips';
@@ -51,14 +75,32 @@
   input.required = true;
   const sendBtn = document.createElement('button');
   sendBtn.type = 'submit';
-  sendBtn.textContent = 'Send';
+  sendBtn.textContent = 'Send ↑';
   form.append(input, sendBtn);
 
   box.append(header, quickBar, messages, form);
   wrap.append(box, toggleBtn);
   document.body.appendChild(wrap);
 
+  let typingEl = null;
+  function showTyping() {
+    if (typingEl) return;
+    typingEl = document.createElement('div');
+    typingEl.className = 'rs-msg rs-msg-bot rs-msg-typing';
+    typingEl.textContent = 'Typing...';
+    messages.appendChild(typingEl);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function hideTyping() {
+    if (typingEl) {
+      typingEl.remove();
+      typingEl = null;
+    }
+  }
+
   function addMsg(sender, text, link) {
+    hideTyping();
     const row = document.createElement('div');
     row.className = sender === 'user' ? 'rs-msg rs-msg-user' : 'rs-msg rs-msg-bot';
     const p = document.createElement('span');
@@ -81,9 +123,11 @@
 
   function connectWS() {
     if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+    statusEl.textContent = '● Connecting...';
     ws = new WebSocket(wsUrl);
 
     ws.onopen = () => {
+      statusEl.textContent = '● Online • Instant Help';
       while (pendingQueue.length > 0 && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ message: pendingQueue.shift() }));
       }
@@ -100,6 +144,8 @@
 
     ws.onclose = () => {
       ws = null;
+      hideTyping();
+      statusEl.textContent = '○ Tap Send to reconnect';
     };
   }
 
@@ -107,6 +153,7 @@
     const clean = (text || '').trim();
     if (!clean) return;
     addMsg('user', clean, null);
+    showTyping();
     if (ws && ws.readyState === WebSocket.OPEN) {
       ws.send(JSON.stringify({ message: clean }));
     } else {
@@ -125,6 +172,13 @@
 
   closeBtn.addEventListener('click', () => {
     box.hidden = true;
+  });
+
+  resetBtn.addEventListener('click', () => {
+    messages.textContent = '';
+    greeted = false;
+    addMsg('bot', 'Hi! 👋 Ask me about exam photo KB sizes, Document Scanner, or Privacy.', null);
+    greeted = true;
   });
 
   form.addEventListener('submit', (e) => {
