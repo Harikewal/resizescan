@@ -89,6 +89,11 @@ def get_bot_reply(text: str) -> dict:
             "reply": "NEET/JEE supports Passport Photo (10–200 KB), 4×6 Postcard Photo (50–300 KB), Signature & Thumb.",
             "link": {"label": "Open NEET/JEE Resizer →", "url": "/tools/neet-jee-resizer"},
         }
+    if "merge" in q and "pdf" in q:
+        return {
+            "reply": "Combine 2 or more PDFs into one clean PDF with page ranges (1-3, 5), rotation, and zero server uploads.",
+            "link": {"label": "Open Merge PDF →", "url": "/tools/merge-pdf"},
+        }
     if "join" in q or "merge" in q:
         return {
             "reply": "Use Photo & Signature Joiner to merge your photo and signature into one JPG (vertical or side-by-side).",
