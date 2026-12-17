@@ -26,10 +26,27 @@
 
       <div class="form-grid" style="margin-top:16px;">
         <div class="field">
-          <label for="pdf-page-mode">Page Layout</label>
+          <label for="pdf-page-mode">Page Size</label>
           <select id="pdf-page-mode">
-            <option value="a4" selected>A4 Page (Recommended)</option>
-            <option value="fit">Exact Image Size</option>
+            <option value="a4" selected>A4 (210×297 mm)</option>
+            <option value="letter">US Letter</option>
+            <option value="fit">Fit to Image</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pdf-orientation">Orientation</label>
+          <select id="pdf-orientation">
+            <option value="auto" selected>Auto (Match Photo)</option>
+            <option value="portrait">Portrait (Vertical)</option>
+            <option value="landscape">Landscape (Horizontal)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pdf-margin">Page Margin</label>
+          <select id="pdf-margin">
+            <option value="none">No Margin</option>
+            <option value="small" selected>Small Margin</option>
+            <option value="big">Big Margin</option>
           </select>
         </div>
         <div class="field">
@@ -70,6 +87,6 @@
 
 {% block scripts %}
 <script src="/static/js/image-engine.js" defer></script>
-<script src="/static/js/pdf-engine.js" defer></script>
-<script src="/static/js/image-to-pdf-ui.js" defer></script>
+<script src="/static/js/pdf-engine.js?v=2" defer></script>
+<script src="/static/js/image-to-pdf-ui.js?v=2" defer></script>
 {% endblock %}

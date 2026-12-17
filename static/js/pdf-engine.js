@@ -19,9 +19,13 @@
    * Render an HTMLImageElement to a clean baseline RGB JPEG Uint8Array
    * (automatically normalizes EXIF orientation and strips GPS metadata).
    */
-  async function imageToCleanJpegBytes(img, maxDim, quality) {
-    let targetW = img.naturalWidth || img.width;
-    let targetH = img.naturalHeight || img.height;
+    async function imageToCleanJpegBytes(img, maxDim, quality, rotation = 0) {
+    const rot = ((rotation % 360) + 360) % 360;
+    const swap = rot === 90 || rot === 270;
+    let srcW = img.naturalWidth || img.width;
+    let srcH = img.naturalHeight || img.height;
+    let targetW = swap ? srcH : srcW;
+    let targetH = swap ? srcW : srcH;
 
     if (maxDim && Math.max(targetW, targetH) > maxDim) {
       const ratio = maxDim / Math.max(targetW, targetH);
@@ -37,7 +41,12 @@
     ctx.fillRect(0, 0, targetW, targetH);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    ctx.translate(targetW / 2, targetH / 2);
+    ctx.rotate((rot * Math.PI) / 180);
+    const drawW = swap ? targetH : targetW;
+    const drawH = swap ? targetW : targetH;
+    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
     const blob = await new Promise((resolve, reject) => {
       canvas.toBlob(
@@ -58,7 +67,11 @@
   /**
    * Assemble a spec-compliant PDF 1.4 Blob from prepared JPEG pages.
    */
-  function buildPdfFromJpegs(preparedPages, pageMode = 'a4') {
+    function buildPdfFromJpegs(preparedPages, opts = {}) {
+    const pageMode = typeof opts === 'string' ? opts : (opts.pageMode || 'a4');
+    const orientation = typeof opts === 'string' ? 'auto' : (opts.orientation || 'auto');
+    const marginMap = { none: 0, small: 24, big: 56 };
+    const margin = typeof opts === 'string' ? 24 : (marginMap[opts.margin] ?? 24);
     const chunks = [];
     let byteOffset = 0;
     const offsets = [0]; // index 0 unused (object 0)
@@ -100,22 +113,28 @@
       const contentId = pageId + 2;
       const item = preparedPages[i];
 
-      let mediaW, mediaH, drawW, drawH, drawX, drawY;
+            let mediaW, mediaH, drawW, drawH, drawX, drawY;
       if (pageMode === 'fit') {
-        mediaW = item.width;
-        mediaH = item.height;
+        mediaW = item.width + margin * 2;
+        mediaH = item.height + margin * 2;
         drawW = item.width;
         drawH = item.height;
-        drawX = 0;
-        drawY = 0;
+        drawX = margin;
+        drawY = margin;
       } else {
-        // Standard A4 portrait or landscape based on image aspect ratio
-        const isLandscape = item.width > item.height;
-        mediaW = isLandscape ? 841.89 : 595.28;
-        mediaH = isLandscape ? 595.28 : 841.89;
-        const margin = 24;
-        const availW = mediaW - margin * 2;
-        const availH = mediaH - margin * 2;
+        // A4 = 595.28 x 841.89 pt, Letter = 612 x 792 pt
+        const shortSide = pageMode === 'letter' ? 612 : 595.28;
+        const longSide = pageMode === 'letter' ? 792 : 841.89;
+        const isLandscape =
+          orientation === 'landscape'
+            ? true
+            : orientation === 'portrait'
+              ? false
+              : item.width > item.height;
+        mediaW = isLandscape ? longSide : shortSide;
+        mediaH = isLandscape ? shortSide : longSide;
+        const availW = Math.max(10, mediaW - margin * 2);
+        const availH = Math.max(10, mediaH - margin * 2);
         const scale = Math.min(availW / item.width, availH / item.height);
         drawW = item.width * scale;
         drawH = item.height * scale;
@@ -173,25 +192,30 @@
    * Convert an array of HTMLImageElements into a PDF Blob,
    * optionally compressing under targetMaxKB.
    */
-  PdfEngine.imagesToPdf = async function (images, options = {}) {
+    PdfEngine.imagesToPdf = async function (images, options = {}) {
     const {
-      pageMode = 'a4', // 'a4' | 'fit'
-      targetMaxKB = 0, // 0 = high quality (no strict KB cap)
+      pageMode = 'a4',       // 'a4' | 'letter' | 'fit'
+      orientation = 'auto',  // 'auto' | 'portrait' | 'landscape'
+      margin = 'small',      // 'none' | 'small' | 'big'
+      targetMaxKB = 0,
     } = options;
 
     if (!Array.isArray(images) || images.length === 0) {
       throw new Error('Please add at least one image.');
     }
 
+    const getImg = (entry) => (entry && entry.img ? entry.img : entry);
+    const getRot = (entry) => (entry && entry.rotation ? entry.rotation : 0);
+    const pdfOpts = { pageMode, orientation, margin };
+
     if (!targetMaxKB || targetMaxKB <= 0) {
       const pages = await Promise.all(
-        images.map((img) => imageToCleanJpegBytes(img, 1800, 0.88))
+        images.map((entry) => imageToCleanJpegBytes(getImg(entry), 1800, 0.88, getRot(entry)))
       );
-      return buildPdfFromJpegs(pages, pageMode);
+      return buildPdfFromJpegs(pages, pdfOpts);
     }
 
     const maxBytes = targetMaxKB * 1024;
-    // Try progressive quality and resolution steps until PDF fits under targetMaxKB
     const presets = [
       { maxDim: 1600, quality: 0.82 },
       { maxDim: 1400, quality: 0.68 },
@@ -205,9 +229,11 @@
     let smallestBlob = null;
     for (const preset of presets) {
       const pages = await Promise.all(
-        images.map((img) => imageToCleanJpegBytes(img, preset.maxDim, preset.quality))
+        images.map((entry) =>
+          imageToCleanJpegBytes(getImg(entry), preset.maxDim, preset.quality, getRot(entry))
+        )
       );
-      const pdfBlob = buildPdfFromJpegs(pages, pageMode);
+      const pdfBlob = buildPdfFromJpegs(pages, pdfOpts);
       smallestBlob = pdfBlob;
       if (pdfBlob.size <= maxBytes) {
         return pdfBlob;
